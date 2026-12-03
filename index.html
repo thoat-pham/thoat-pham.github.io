@@ -85,6 +85,11 @@ nav a.l:hover{color:var(--ink)}
 .card .fmt span{font-size:11.5px}
 .card .price{font-size:24px;margin-top:auto;padding-top:6px}
 .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.trial-link{display:block;text-align:center;font-size:13.5px;color:var(--gold);text-decoration:none;padding-top:4px}
+.trial-link:hover{text-decoration:underline}
+.trials{display:grid;gap:8px;max-width:420px}
+.btn.trial{justify-content:space-between;white-space:normal;text-align:left}
+.btn.trial small{color:var(--mute);font-weight:500;font-size:12.5px;white-space:nowrap}
 .card.soon{border-style:dashed;background:transparent;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:300px;color:var(--mute)}
 .card.soon:hover{transform:none;border-color:var(--line)}
 .card.soon b{font:700 20px Lora,serif;color:#8d826a;display:block;margin:12px 0 4px}
@@ -201,7 +206,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 </div></section>
 
 <section class="band read" id="doc-thu"><div class="wrap">
-  <div><div class="kick">Đọc thử</div><h2 style="font-size:clamp(30px,4.2vw,46px);margin:8px 0 10px">Đọc vài trang trước khi mua</h2><p style="color:var(--mute)" id="s-from"></p></div>
+  <div><div class="kick">Đọc thử</div><h2 style="font-size:clamp(30px,4.2vw,46px);margin:8px 0 10px">Đọc vài trang trước khi mua</h2><p style="color:var(--mute)" id="s-from"></p><div class="trials" id="trials"></div></div>
   <div class="page" id="sample"></div>
 </div></section>
 
@@ -252,8 +257,8 @@ const STORE="Tủ Sách Thoát Phàm";
 const ZALO="0981258676";
 const MIN_CARDS=4; /* lưới luôn đủ chừng này ô; chỗ trống hiện "Sắp ra mắt" */
 const BOOKS=[
- {id:"ngu-tam",featured:true,released:"3/12/2026",cat:"Tâm lý ứng dụng",t:"Ngự Tâm Bí Tịch",kicker:"Tủ Sách Nhân Tâm · 60 tâm pháp",hook:"Vì sao người khác luôn dắt mũi được bạn?",s:"60 tâm pháp điều khiển lòng người",cover:"covers/ngu-tam.jpg",c:"#240707",c2:"#4a1212",p:307,price:328000,badges:["307 trang"],extra:"10 tình huống thực chiến · bảng tra 60 tâm pháp · 21 ngày luyện tâm",d:"Sáu mươi quy luật tâm lý mà kẻ dẫn dắt đám đông, người bán hàng giỏi và tay thao túng nguy hiểm vẫn dùng mỗi ngày: quyền uy, khan hiếm, mỏ neo, ân tình, kích tướng, im lặng, đọc vị... Mỗi tâm pháp có câu chuyện, phần giải mã, cách vận dụng và phần Phá giải để không bao giờ trở thành con rối của kẻ khác.",law:"Hiểu luật chơi không phải để cầm cương người khác, mà để không ai đặt được dây cương lên cổ mình.",ch:["Mở khoá phòng tuyến tâm lý","Đánh trúng tử huyệt lòng người","Mưu kế đi đường vòng","Ân tình là sợi dây vô hình","Lời nói là dây cương","Cương nhu hợp nhất","Khiến người tự nguyện đi theo","Ván cờ quan hệ","Đọc vị lòng người","Thiên cơ trong chi tiết"]},
- {id:"thoat-pham-ky",cat:"Phát triển bản thân",t:"Thoát Phàm Ký",kicker:"Thất Quyển Lột Xác · 7 phần",hook:"Năm nay vẫn y hệt năm ngoái, và bạn đã chán làm con mồi?",s:"Bảy phần, một con đường thoát khỏi sự tầm thường",cover:"covers/thoat-pham-ky.jpg",c:"#0f1f17",c2:"#23402f",p:190,price:289000,badges:["Nổi bật","7 phần"],extra:"56 Luật tổng hợp · bảng tự đánh giá bảy mảnh đất · thử thách có bảng theo dõi",d:"Một quyển, bảy phần đi từ trong ra ngoài: tỉnh mộng, rèn thân tâm, nhìn thấu lòng người, tình trường, kỹ năng, tiền bạc và vị thế. 56 chương, mỗi chương có câu chuyện, một Luật và một việc phải làm ngay.",law:"Không ai đến cứu bạn. Bạn là người duy nhất chịu trách nhiệm cho cuộc đời mình.",chLabel:"phần",ch:["Phần I · Phá Mộng Khai Tâm","Phần II · Kim Thân Thiết Tâm","Phần III · Minh Kính Nhân Tâm","Phần IV · Ái Tình Như Kỳ","Phần V · Thập Niên Ma Kiếm","Phần VI · Kim Tiền Chi Đạo","Phần VII · Đăng Phong Tạo Cực"],
+ {id:"ngu-tam",featured:true,trial:"https://drive.google.com/file/d/1-hOCPTHETxCvwZO5wxJPi05gZtTTadG8/view",trialNote:"29 trang đầu",released:"3/12/2026",cat:"Tâm lý ứng dụng",t:"Ngự Tâm Bí Tịch",kicker:"Tủ Sách Nhân Tâm · 60 tâm pháp",hook:"Vì sao người khác luôn dắt mũi được bạn?",s:"60 tâm pháp điều khiển lòng người",cover:"covers/ngu-tam.jpg",c:"#240707",c2:"#4a1212",p:307,price:328000,badges:["307 trang"],extra:"10 tình huống thực chiến · bảng tra 60 tâm pháp · 21 ngày luyện tâm",d:"Sáu mươi quy luật tâm lý mà kẻ dẫn dắt đám đông, người bán hàng giỏi và tay thao túng nguy hiểm vẫn dùng mỗi ngày: quyền uy, khan hiếm, mỏ neo, ân tình, kích tướng, im lặng, đọc vị... Mỗi tâm pháp có câu chuyện, phần giải mã, cách vận dụng và phần Phá giải để không bao giờ trở thành con rối của kẻ khác.",law:"Hiểu luật chơi không phải để cầm cương người khác, mà để không ai đặt được dây cương lên cổ mình.",ch:["Mở khoá phòng tuyến tâm lý","Đánh trúng tử huyệt lòng người","Mưu kế đi đường vòng","Ân tình là sợi dây vô hình","Lời nói là dây cương","Cương nhu hợp nhất","Khiến người tự nguyện đi theo","Ván cờ quan hệ","Đọc vị lòng người","Thiên cơ trong chi tiết"]},
+ {id:"thoat-pham-ky",trial:"https://drive.google.com/file/d/1t9kG9eye9iDDCyNY4lmY9wjdZ2ju_VT-/view",trialNote:"22 trang đầu",cat:"Phát triển bản thân",t:"Thoát Phàm Ký",kicker:"Thất Quyển Lột Xác · 7 phần",hook:"Năm nay vẫn y hệt năm ngoái, và bạn đã chán làm con mồi?",s:"Bảy phần, một con đường thoát khỏi sự tầm thường",cover:"covers/thoat-pham-ky.jpg",c:"#0f1f17",c2:"#23402f",p:190,price:289000,badges:["Nổi bật","7 phần"],extra:"56 Luật tổng hợp · bảng tự đánh giá bảy mảnh đất · thử thách có bảng theo dõi",d:"Một quyển, bảy phần đi từ trong ra ngoài: tỉnh mộng, rèn thân tâm, nhìn thấu lòng người, tình trường, kỹ năng, tiền bạc và vị thế. 56 chương, mỗi chương có câu chuyện, một Luật và một việc phải làm ngay.",law:"Không ai đến cứu bạn. Bạn là người duy nhất chịu trách nhiệm cho cuộc đời mình.",chLabel:"phần",ch:["Phần I · Phá Mộng Khai Tâm","Phần II · Kim Thân Thiết Tâm","Phần III · Minh Kính Nhân Tâm","Phần IV · Ái Tình Như Kỳ","Phần V · Thập Niên Ma Kiếm","Phần VI · Kim Tiền Chi Đạo","Phần VII · Đăng Phong Tạo Cực"],
   sample:{from:"Trích Lời mở đầu của Thoát Phàm Ký, Phần I.",title:"Bạn đang ngủ",paras:["Có một kiểu giấc ngủ không cần nhắm mắt.","Bạn vẫn dậy lúc bảy giờ, vẫn đi làm, vẫn lướt điện thoại, vẫn cười với đồng nghiệp. Nhưng năm nay giống năm ngoái. Năm ngoái giống năm kia. Những lời hứa đầu năm, \"năm nay mình sẽ khác\", chết lặng lẽ vào khoảng tháng Ba. Bạn không đau đớn gì cả. Bạn chỉ đang ngủ.","Cuốn sách này không viết ra để làm bạn dễ chịu. Có những trang bạn sẽ thấy khó chịu, thậm chí muốn gấp lại. Đó là dấu hiệu tốt. Người ta chỉ thấy chói mắt khi vừa thức dậy."]}}
 ];
 /* ===== HẾT DỮ LIỆU ===== */
@@ -270,7 +275,7 @@ $("feat").innerHTML=`<div class="feat">${cover(F)}<div>
  <div class="kick">${esc(F.kicker)}</div><h1>${esc(F.t)}</h1><div class="hook">${esc(F.hook)}</div>
  <p>${esc(F.s)}. ${esc(F.extra)}.</p>${fmt(F)}
  <span class="price">${vnd(F.price)}</span>
- <div class="cta"><button class="btn" data-buy="${F.id}">Đặt mua</button><button class="btn ghost" data-info="${F.id}">Xem giới thiệu</button>${F.sample?`<a class="btn ghost" href="#doc-thu">▶ Đọc thử</a>`:""}</div></div></div>`;
+ <div class="cta"><button class="btn" data-buy="${F.id}">Đặt mua</button><button class="btn ghost" data-info="${F.id}">Xem giới thiệu</button>${F.trial?`<a class="btn ghost" href="${F.trial}" target="_blank" rel="noopener">▶ Đọc thử</a>`:F.sample?`<a class="btn ghost" href="#doc-thu">▶ Đọc thử</a>`:""}</div></div></div>`;
 /* bộ sưu tập */
 $("c-title").textContent=`${BOOKS.length} quyển, mỗi quyển một nút thắt`;
 const cats=[...new Set(BOOKS.map(b=>b.cat))];
@@ -279,7 +284,7 @@ const card=b=>`<article class="card" id="${b.id}">${cover(b)}<div class="body">
  <div class="bd">${b.released?`<span class="badge new">New</span>`:""}${(b.badges||[]).map(x=>`<span class="badge">${esc(x)}</span>`).join("")}</div>
  <h3>${esc(b.t)}</h3><div class="hook">${esc(b.hook)}</div>${fmt(b)}
  <div class="price">${vnd(b.price)}</div>
- <div class="acts"><button class="btn sm" data-buy="${b.id}">Đặt mua</button><button class="btn sm ghost" data-info="${b.id}">Chi tiết</button></div></div></article>`;
+ <div class="acts"><button class="btn sm" data-buy="${b.id}">Đặt mua</button><button class="btn sm ghost" data-info="${b.id}">Chi tiết</button></div>${b.trial?`<a class="trial-link" href="${b.trial}" target="_blank" rel="noopener">📖 Đọc thử miễn phí</a>`:""}</div></article>`;
 const renderGrid=()=>{const list=BOOKS.filter(b=>filter==="all"||b.cat===filter);
  const pad=filter==="all"?Math.max(0,MIN_CARDS-list.length):0;
  $("grid").innerHTML=list.map(card).join("")+Array.from({length:pad},()=>`<div class="card soon" aria-hidden="true"><i>✦</i><b>Sắp ra mắt</b><span>Sách mới đang được hoàn thiện</span></div>`).join("");
@@ -291,6 +296,8 @@ renderGrid();
 $("tbl").innerHTML=BOOKS.map(b=>`<tr><td>${esc(b.t)}<small>${b.p} trang</small></td><td>File PDF khổ A5</td><td class="ok">Tải về được</td><td>${esc(b.extra)}</td></tr>`).join("");
 /* đọc thử */
 const S=(BOOKS.find(b=>b.sample)||{}).sample;
+const T=BOOKS.filter(b=>b.trial);
+if(T.length)$("trials").innerHTML=`<p style="margin:22px 0 10px;font-weight:600">Đọc thử bản PDF trên Google Drive:</p>`+T.map(b=>`<a class="btn ghost trial" href="${b.trial}" target="_blank" rel="noopener"><span>📖 ${esc(b.t)}</span><small>${esc(b.trialNote||"Đọc thử")} ↗</small></a>`).join("");
 if(S){$("s-from").textContent=S.from;$("sample").innerHTML=`<h3>${esc(S.title)}</h3>`+S.paras.map(p=>`<p>${esc(p)}</p>`).join("");}
 /* hộp thoại chi tiết + đặt mua */
 const dlg=$("dlg");
@@ -298,7 +305,7 @@ const info=b=>`<div class="dlg"><button class="x" data-close aria-label="Đóng"
  <div class="kick">${esc(b.cat)}</div><h3>${esc(b.t)}</h3><div class="hook">${esc(b.hook)}</div><p>${esc(b.d)}</p>
  ${b.law?`<div class="law">${esc(b.law)}</div>`:""}
  ${b.ch?`<b style="font-size:14px">${b.ch.length} ${b.chLabel||"chương"}</b><ol>${b.ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ol>`:""}
- <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px"><span class="price">${vnd(b.price)}</span><button class="btn" data-buy="${b.id}">Đặt mua</button></div></div></div>`;
+ <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px"><span class="price">${vnd(b.price)}</span><button class="btn" data-buy="${b.id}">Đặt mua</button>${b.trial?`<a class="btn ghost" href="${b.trial}" target="_blank" rel="noopener">📖 Đọc thử</a>`:""}</div></div></div>`;
 /* QR tự động: VietQR điền sẵn số tiền + nội dung "Tên sách (không dấu) + mã đơn" */
 const BANK={bin:"VCB",acc:"1035476729",name:"HA QUANG THIEN"};
 const plain=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[đĐ]/g,m=>m==="đ"?"d":"D").replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ").trim();
