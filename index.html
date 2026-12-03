@@ -156,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
     <h2>Đặt mua</h2>
     <ol class="how">
-      <li><div><b>Chọn sách</b><br><span>Mua lẻ từng quyển hoặc mua trọn bộ để được giá tốt hơn.</span></div></li>
+      <li><div><b>Chọn sách</b><br><span>Thoát Phàm Ký bán trọn bộ 7 quyển. Các sách khác bán theo từng quyển.</span></div></li>
       <li><div><b>Quét mã QR hoặc chuyển khoản</b><br><span>Nội dung chuyển khoản ghi: <span class="memo">Tên sách + số Zalo của bạn</span>. Ví dụ: <i>Tron bo Thoat Pham 0912xxxxxx</i></span></div></li>
       <li><div><b>Nhắn Zalo kèm ảnh chuyển khoản</b><br><span>Sách được gửi qua Zalo hoặc email ngay sau khi xác nhận thanh toán.</span></div></li>
     </ol>
@@ -177,7 +177,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
     <div class="qa"><b>Sách ở dạng gì?</b><span>Ebook PDF, khổ A5, đọc trên mọi thiết bị và in được. Không phải sách giấy.</span></div>
     <div class="qa"><b>Bao lâu thì nhận được sách?</b><span>Sau khi xác nhận thanh toán, sách được gửi qua Zalo hoặc email của bạn.</span></div>
-    <div class="qa"><b>Có cần đọc theo thứ tự không?</b><span>Với các bộ nhiều quyển, nên đọc từ quyển đầu tiên. Bạn vẫn có thể mua lẻ quyển mình cần nhất.</span></div>
+    <div class="qa"><b>Có cần đọc theo thứ tự không?</b><span>Nên đọc từ quyển đầu tiên. Bộ Thoát Phàm Ký chỉ bán trọn bộ 7 quyển, không bán lẻ.</span></div>
     <div class="qa"><b>Sách có phải lời khuyên tài chính hay y tế không?</b><span>Không. Sách chia sẻ góc nhìn và phương pháp tự rèn luyện phổ thông. Khi cần, hãy hỏi chuyên gia.</span></div>
     <div class="qa"><b>Tôi có được chia sẻ file cho người khác không?</b><span>Sách được bán cho cá nhân người mua. Vui lòng không đăng tải hay phát tán lại.</span></div>
   </div>
@@ -191,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 const STORE="Tủ Sách Thoát Phàm";
 const FEATURED="tpk";
 const SERIES=[
- {id:"tpk",name:"Thoát Phàm Ký",tag:"Thất Quyển Lột Xác",
+ {id:"tpk",name:"Thoát Phàm Ký",tag:"Thất Quyển Lột Xác",comboOnly:true,
   lead:"Bảy quyển sách, một con đường thoát khỏi sự tầm thường. Thế giới vận hành theo luật rừng. Bộ sách này dạy bạn trở nên đủ mạnh để không ai còn xem mình là con mồi.",
   peak:"Bảy bậc, từ lúc tỉnh mộng đến khi đứng trên đỉnh núi",
   routeTitle:"Lộ trình bảy chặng",
@@ -230,7 +230,7 @@ const card=(s,b,i)=>`<article class="book" id="${s.id}-${i+1}" style="--c:${b.c}
  <div class="cover"><small>${esc(s.name.toUpperCase())}</small><i>${esc(b.t)}</i><u></u></div>
  <div><div class="ser">${esc(s.name)}${s.books.length>1?" · Quyển "+b.n:""}</div><h3>${esc(b.t)}</h3><div class="sub">${esc(b.s)}</div><p>${esc(b.d)}</p>${b.law?`<div class="law">${esc(b.law)}</div>`:""}
  ${b.ch?`<details><summary>Xem ${b.ch.length} chương</summary><ol>${b.ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></details>`:""}
- <div class="meta"><span class="price">${vnd(b.price)}</span><small>${b.p} trang · PDF</small><a class="btn sm" href="#dat-mua">Đặt mua</a></div></div>
+ <div class="meta">${s.comboOnly?`<span class="price">Trong trọn bộ</span><small>${b.p} trang · PDF</small><a class="btn sm" href="#tron-bo">Xem trọn bộ</a>`:`<span class="price">${vnd(b.price)}</span><small>${b.p} trang · PDF</small><a class="btn sm" href="#dat-mua">Đặt mua</a>`}</div></div>
 </article>`;
 let filter="all";
 const renderBooks=()=>{$("books").innerHTML=SERIES.filter(s=>filter==="all"||s.id===filter).map(s=>s.books.map((b,i)=>card(s,b,i)).join("")).join("");
@@ -240,8 +240,8 @@ $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){
 renderBooks();
 $("combos").innerHTML=SERIES.filter(s=>s.combo).map(s=>{const sum=s.books.reduce((a,b)=>a+b.price,0);return `<div class="combo">
  <div><h3>Trọn bộ ${esc(s.name)}</h3><ul>${s.combo.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
- <div class="pricebox"><div>Mua lẻ cả ${s.books.length} quyển: <s>${vnd(sum)}</s></div><div class="big">${vnd(s.combo.price)}</div>
- <div class="save">Tiết kiệm ${vnd(sum-s.combo.price)}</div><br><a class="btn" href="#dat-mua">Đặt mua trọn bộ</a></div></div>`;}).join("");
+ <div class="pricebox"><div>${s.comboOnly?`Trọn bộ ${s.books.length} quyển, chỉ bán theo bộ`:`Mua lẻ cả ${s.books.length} quyển: <s>${vnd(sum)}</s>`}</div><div class="big">${vnd(s.combo.price)}</div>
+ ${s.comboOnly?"":`<div class="save">Tiết kiệm ${vnd(sum-s.combo.price)}</div>`}<br><a class="btn" href="#dat-mua">Đặt mua trọn bộ</a></div></div>`;}).join("");
 const S=F.sample;
 if(S){$("s-from").textContent=S.from;$("sample").innerHTML=`<h3>${esc(S.title)}</h3>`+S.paras.map(p=>`<p>${esc(p)}</p>`).join("");}
 }
