@@ -7,153 +7,203 @@
 <title>Tủ Sách Thoát Phàm</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: an independent ebook shop whose first series is Thoát Phàm Ký, built to hold more series later
-   IDEA a bookshop: a lit window display for the featured series, shelves of cloth-bound covers below, a counter to pay at
-   PICTURE the featured series' spines standing on a shelf that rises like steps toward a peak
-   COLOUR night ground #0d0c0a, parchment ink #efe6cf, gold #d4ad55, each book keeps its own cover colour
-   TYPE Cormorant Garamond 700 display + Be Vietnam Pro text (both cover Vietnamese)
-   LAYOUT laptop: featured title left, shelf right; catalog grid of covers; pay counter with QR beside steps. Phone: stacked in that order */
-:root{color-scheme:dark;--bg:#0d0c0a;--bg2:#15130f;--card:#1b1914;--ink:#efe6cf;--mute:#b7ad95;--gold:#d4ad55;--line:#3a342a}
+/* VOICE an independent ebook shop: blunt books about people, money and how life works
+   IDEA a night bookstore counter: the newest book on a lit display card, the collection as tall covers, a clear 4-step way to pay
+   COLOUR night #0c0b09, card #17150f, parchment #efe6cf, gold #d9b25f→#b8893a, red badge #c0392b
+   TYPE Lora 700 display + Be Vietnam Pro text (both cover Vietnamese)
+   LAYOUT laptop: featured card (cover left, details right), intro, 4-col cover grid, steps + QR, FAQ. Phone: one column */
+:root{color-scheme:dark;--bg:#0c0b09;--bg2:#12100c;--card:#17150f;--ink:#efe6cf;--mute:#b3a98f;--gold:#d9b25f;--gold2:#b8893a;--line:#2f2a20;--red:#c0392b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px))}
-nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-nav b{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);margin-right:auto}
-nav a{text-decoration:none;color:var(--mute);font-size:14px}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--gold);color:#1a1408;font-weight:600;text-decoration:none;border:0;font:600 15px "Be Vietnam Pro",sans-serif;white-space:nowrap;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.btn.sm{padding:9px 16px;font-size:14px}
-.btn:hover{filter:brightness(1.08)}
-.hero{background:radial-gradient(ellipse at 75% 20%,#2a2518 0%,var(--bg) 60%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:end}
-.kicker{color:var(--gold);font-size:15px;margin-bottom:14px}
-.hero h1{font-size:clamp(52px,8vw,96px)}
-.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:20px 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.shelf{display:flex;align-items:flex-end;gap:clamp(5px,1vw,10px);height:clamp(300px,38vw,440px);border-bottom:10px solid #3b2f1f;box-shadow:0 14px 0 -4px #241c12;padding-inline:4px}
-.spine{flex:0 1 70px;position:relative;overflow:hidden;border-radius:3px 3px 0 0;text-decoration:none;display:flex;flex-direction:column;align-items:center;padding:12px 2px;background-image:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 30%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.4));transition:transform .25s}
-.spine:hover{transform:translateY(-8px)}
-.spine .n{font-family:"Cormorant Garamond",serif;font-size:clamp(16px,2vw,22px);color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:6px;margin-bottom:10px}
-.spine .t{writing-mode:vertical-rl;font-family:"Cormorant Garamond",serif;font-size:clamp(12px,1.45vw,18px);color:#f2e3b8;letter-spacing:.06em;white-space:nowrap}
-.spine.ghost{background:none;border:1px dashed rgba(212,173,85,.35);border-bottom:0;pointer-events:none}.spine.ghost .t{color:rgba(212,173,85,.45)}.spine.ghost::after{display:none}
-.spine::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:2px;background:var(--gold);opacity:.6}
-.peak{font-size:13px;color:var(--mute);text-align:right;margin-top:16px}
-.route{background:var(--bg2);border-block:1px solid var(--line)}
-.route .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:40px;align-items:start}
-.route h2{font-size:clamp(34px,4.5vw,52px)}
-.route .intro{color:var(--mute);margin-top:14px}
-.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.step{border-top:3px solid var(--c);padding-top:10px}
-.step b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold)}
-.step em{display:block;font-style:normal;font-size:14px;margin-top:2px}
-.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-.sec-h h2{font-size:clamp(36px,5vw,56px)}
-.sec-h p{color:var(--mute);max-width:32em;margin:0}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:8px 16px;font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#221d12}
-.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.book{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;scroll-margin-top:80px}
-.cover{aspect-ratio:148/210;border-radius:2px 6px 6px 2px;background:radial-gradient(ellipse at 50% 30%,var(--c2) 0%,var(--c) 60%,#050505 130%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;box-shadow:inset 6px 0 8px rgba(0,0,0,.45),4px 6px 0 rgba(0,0,0,.35)}
-.cover small{font-size:8px;color:var(--gold);letter-spacing:.12em}
-.cover i{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:17px;line-height:1.1;color:#ecc865;margin:8px 0}
-.cover u{display:block;width:40%;height:1px;background:var(--gold)}
-.book .ser{font-size:13px;color:var(--mute)}
-.book h3{font-size:28px;margin-top:2px}
-.book .sub{color:var(--gold);font-size:14px;margin:4px 0 10px}
-.book p{margin:0 0 10px;font-size:15px;color:var(--mute)}
-.law{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;line-height:1.25;border-left:2px solid var(--gold);padding-left:10px;margin:10px 0}
-details{font-size:14px;color:var(--mute);margin-top:8px}
-summary{cursor:pointer;color:var(--ink)}
-details ol{margin:8px 0 0;padding-left:20px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
-.price{font-size:20px;font-weight:600;color:var(--gold);white-space:nowrap}
-.meta small{color:var(--mute);font-size:13px;white-space:nowrap}
-.combos{background:linear-gradient(135deg,#2b2414,#0f0d09 70%);border-block:1px solid var(--line)}
-.combo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:28px}
-.combo:last-child{margin-bottom:0}
-.combo h3{font-size:clamp(36px,5vw,56px)}
-.combo ul{padding-left:20px;color:var(--mute)}
-.combo li{margin-bottom:6px}
-.pricebox{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:26px}
-.pricebox s{color:var(--mute);font-size:18px}
-.pricebox .big{font-size:clamp(44px,6vw,60px);font-family:"Cormorant Garamond",serif;color:var(--gold);line-height:1;margin:6px 0}
-.pricebox .save{display:inline-block;background:#3a2f15;color:var(--gold);border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:18px}
-.read .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px}
-.read h2{font-size:clamp(36px,5vw,52px)}
-.page{background:#f4ecd8;color:#1b1a17;border-radius:4px;padding:clamp(22px,4vw,40px);font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.5;box-shadow:8px 10px 0 rgba(0,0,0,.4)}
-.page h3{font-size:30px;color:#1f3a2c;margin-bottom:12px;border-bottom:1px solid #c49a3a;padding-bottom:8px}
-.page p{margin:0 0 12px}
-.order{background:var(--bg2);border-top:1px solid var(--line)}
-.order .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.order h2{font-size:clamp(36px,5vw,56px)}
-.how{counter-reset:s;list-style:none;padding:0;margin:20px 0 0}
-.how li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;margin-bottom:18px}
-.how li::before{content:counter(s);width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:20px}
-.how span{color:var(--mute)}
-.memo{display:inline-block;background:#221d12;border:1px dashed var(--gold);color:var(--gold);border-radius:6px;padding:2px 8px;font-size:14px}
-.pay{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;align-items:center}
-.pay img{width:100%;border-radius:10px;display:block}
-.pay dl{margin:0}
-.pay dt{color:var(--mute);font-size:13px}
-.pay dd{margin:0 0 10px;font-weight:600;font-size:16px;overflow-wrap:anywhere}
-.pay .zalo{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
-.pay .zalo b{font-size:22px;color:var(--gold);white-space:nowrap}
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:40px}
-.faq h2{font-size:clamp(36px,5vw,52px)}
-.qa{border-bottom:1px solid var(--line);padding:14px 0}
-.qa b{display:block;margin-bottom:4px}
-.qa span{color:var(--mute)}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,80px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) 10px max(4vw,16px,env(safe-area-inset-left,0px))}
+nav .wrap{display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4553f,#8e2416);display:grid;place-items:center;font-style:normal;color:#f6dfa6;font-size:18px;box-shadow:0 0 0 1px #5a1a10}
+.logo b{display:block;font-family:Lora,serif;font-size:17px;line-height:1.1}
+.logo small{display:block;font-size:10px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+nav a.l{text-decoration:none;color:var(--mute);font-size:14px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 22px;border-radius:10px;background:linear-gradient(180deg,#ecc979,var(--gold2));color:#1d1406;font:600 15px "Be Vietnam Pro",sans-serif;text-decoration:none;border:0;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px -8px rgba(217,178,95,.6)}
+.btn.ghost{background:#14120d;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold2)}
+.btn.sm{padding:9px 14px;font-size:13.5px;border-radius:9px}
+.btn:hover{filter:brightness(1.06)}
+.badge{display:inline-block;font:700 10.5px "Be Vietnam Pro",sans-serif;letter-spacing:.06em;padding:3px 8px;border-radius:5px;background:#3a3020;color:var(--gold);text-transform:uppercase}
+.badge.new{background:var(--red);color:#fff}
+.kick{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:600}
+.hook{font-family:Lora,serif;font-style:italic;font-weight:500;color:#e7c56f}
+.fmt{display:flex;flex-wrap:wrap;gap:6px}
+.fmt span{font-size:12px;padding:4px 9px;border-radius:6px;background:#211d15;border:1px solid var(--line);color:var(--mute)}
+.price{font:700 30px Lora,serif;color:#f1d58c}
+.feat{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(22px,3.5vw,44px);align-items:center;padding:clamp(18px,2.6vw,30px);border:1px solid #4a3d24;border-radius:22px;background:radial-gradient(ellipse at 80% 0%,#2a2214 0%,#15120d 55%);box-shadow:0 30px 80px -40px rgba(217,178,95,.35)}
+.feat .cv{border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -12px #000}
+.feat .pill{display:inline-flex;gap:10px;align-items:center;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid #4a3d24;background:#1d1912;font-size:13.5px;margin-bottom:16px}
+.feat h1{font-size:clamp(34px,5vw,52px);margin:8px 0 6px}
+.feat .hook{font-size:clamp(17px,2vw,21px)}
+.feat p{color:var(--mute);margin:12px 0 14px;max-width:40em}
+.feat .price{display:block;margin:18px 0 14px;font-size:clamp(30px,3.6vw,38px)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cv{aspect-ratio:3/4.25;position:relative;background:var(--c,#1b1813)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.025)}
+.cv.css{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;background:radial-gradient(ellipse at 50% 35%,var(--c2) 0%,var(--c) 60%,#050505 140%)}
+.cv.css small{font-size:9px;letter-spacing:.2em;color:var(--gold)}
+.cv.css b{font:700 22px/1.15 Lora,serif;color:#ecc865;margin:12px 0}
+.cv.css u{display:block;width:40%;height:1px;background:var(--gold)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.intro h2{font-size:clamp(36px,5.4vw,62px);margin:14px 0 18px}
+.intro p{color:var(--mute);max-width:32em;margin:0 0 24px}
+.mini{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px}
+.mini h3{font-size:20px;margin-bottom:12px}
+.mini ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.mini li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.mini li:first-child{border-top:0}
+.mini li::before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--gold2);color:var(--gold);display:grid;place-items:center;font:600 13px "Be Vietnam Pro"}
+.mini li span{color:var(--mute);display:block;font-size:13.5px}
+.sec-h{margin-bottom:22px}
+.sec-h h2{font-size:clamp(30px,4.2vw,46px);margin:8px 0 10px}
+.sec-h p{color:var(--mute);max-width:40em;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.chip{font:500 14px "Be Vietnam Pro",sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#14120d;color:var(--ink);cursor:pointer}
+.chip em{font-style:normal;color:var(--mute);margin-left:6px}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#ecc979,var(--gold2));color:#1d1406;border-color:transparent}
+.chip[aria-pressed="true"] em{color:#4a3510}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#5a4826}
+.card .body{display:flex;flex-direction:column;gap:8px;padding:14px 14px 16px;flex:1}
+.card .bd{display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:19px}
+.card .hook{font-size:14.5px;line-height:1.45}
+.card .fmt span{font-size:11.5px}
+.card .price{font-size:24px;margin-top:auto;padding-top:6px}
+.card .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card.soon{border-style:dashed;background:transparent;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:300px;color:var(--mute)}
+.card.soon:hover{transform:none;border-color:var(--line)}
+.card.soon b{font:700 20px Lora,serif;color:#8d826a;display:block;margin:12px 0 4px}
+.card.soon i{font-size:30px;font-style:normal;color:#5a4f3a}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid var(--line)}
+.tbl th{font-size:11.5px;letter-spacing:.12em;color:var(--gold);text-align:left;font-weight:600;background:#1a1711;padding:12px 16px}
+.tbl td{padding:14px 16px;border-top:1px solid var(--line);color:var(--mute)}
+.tbl td:first-child{color:var(--ink);font-family:Lora,serif;font-weight:600;font-size:16px}
+.tbl td small{display:block;font:400 12px "Be Vietnam Pro";color:var(--mute)}
+.ok{color:#7fc493}
+.tbl-wrap{overflow-x:auto;border-radius:14px}
+.read{background:var(--bg2);border-block:1px solid var(--line)}
+.read .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:44px;align-items:start}
+.page{background:#f3ead6;color:#2a2318;border-radius:4px;padding:clamp(22px,4vw,48px);font-family:Lora,Georgia,serif;font-size:17px;line-height:1.75;box-shadow:0 30px 60px -30px #000}
+.page h3{font-size:28px;color:#3b2c10;margin-bottom:14px;border-bottom:1px solid #c9b78f;padding-bottom:10px}
+.page p{margin:0 0 14px}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.how{list-style:none;padding:0;margin:0;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.how li::before{content:counter(s);width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#ecc979,var(--gold2));color:#1d1406;display:grid;place-items:center;font:700 17px Lora,serif}
+.how b{font-family:Lora,serif;font-size:19px}
+.how span{color:var(--mute);display:block;margin-top:4px}
+.how span .memo{display:inline}
+.memo{font-family:ui-monospace,Consolas,monospace;background:#241f15;border:1px dashed var(--gold2);color:#f1d58c;padding:1px 6px;border-radius:5px;font-size:14px}
+.note{margin-top:14px;border-left:3px solid var(--gold2);background:#17140e;padding:12px 16px;color:var(--mute);font-size:14px;border-radius:0 10px 10px 0}
+.pay{border:1px solid #4a3d24;border-radius:20px;background:var(--card);padding:22px;text-align:center}
+.pay img{width:100%;max-width:280px;border-radius:12px;background:#fff;display:block;margin:0 auto 16px}
+.pay dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;text-align:left;margin:0 0 16px;font-size:14.5px}
+.pay dt{color:var(--mute)}
+.pay dd{margin:0;font-weight:600}
+.zalo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#1c2a3f;border:1px solid #2c4466;border-radius:12px;padding:12px 16px;text-decoration:none}
+.zalo span{color:#b9cbe6;font-size:14px}
+.zalo b{font-size:19px;color:#fff}
+.faq .wrap{max-width:860px}
+.faq h2{font-size:clamp(30px,4.2vw,46px);margin:8px 0 22px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+.faq summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--mute)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:900px){.hero .wrap,.route .wrap,.combo,.read .wrap,.faq .wrap,.order .wrap{grid-template-columns:minmax(0,1fr)}.books{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}}
-@media(max-width:600px){nav a:not(.btn){display:none}.book{grid-template-columns:88px minmax(0,1fr);gap:14px;padding:14px}.book h3{font-size:24px}.cover i{font-size:13px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf{height:260px}.hero p.lead{font-size:16px}.pay{grid-template-columns:minmax(0,1fr)}.pay img{max-width:240px;margin:0 auto}}
-@media(prefers-reduced-motion:reduce){.spine{transition:none}html{scroll-behavior:auto}}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.float{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:7;background:#0a68ff;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(10,104,255,.7)}
+dialog{border:1px solid #4a3d24;border-radius:20px;background:var(--card);color:var(--ink);padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
+.dlg{padding:24px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;position:relative}
+.dlg .cv{border-radius:8px;overflow:hidden}
+.dlg h3{font-size:26px;margin:6px 0}
+.dlg p{color:var(--mute);font-size:14.5px;margin:10px 0}
+.dlg .law{border-left:3px solid var(--gold2);padding:6px 12px;font-family:Lora,serif;font-style:italic;font-size:15.5px;margin:12px 0}
+.dlg ol{margin:6px 0 0;padding-left:22px;color:var(--mute);font-size:14px}
+.x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;line-height:1}
+.dlg-buy{padding:24px;text-align:center;position:relative}
+.dlg-buy img{width:220px;border-radius:10px;background:#fff;margin:14px auto;display:block}
+.dlg-buy .sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;text-align:left;font-size:14.5px;max-width:380px;margin:0 auto 14px}
+.dlg-buy .sum dt{color:var(--mute)}
+.dlg-buy .sum dd{margin:0;font-weight:600}
+@media(max-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.intro .wrap,.read .wrap,.order .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){nav a.l{display:none}.feat{grid-template-columns:minmax(0,1fr)}.feat .cv{width:min(220px,100%);margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .acts{grid-template-columns:minmax(0,1fr)}.card h3{font-size:17px}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .cv{width:150px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head>
 <body>
 
 
-<nav><div class="wrap"><b id="store"></b><a href="#tu-sach">Tủ sách</a><a href="#doc-thu">Đọc thử</a><a href="#hoi-dap">Hỏi đáp</a><a class="btn sm" href="#dat-mua">Đặt mua</a></div></nav>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i aria-hidden="true">凡</i><span><b id="store"></b><small>Ebook PDF</small></span></a>
+  <a class="l" href="#tu-sach">Tủ sách</a><a class="l" href="#doc-thu">Đọc thử</a><a class="l" href="#cach-mua">Cách nhận sách</a><a class="l" href="#hoi-dap">Hỏi đáp</a>
+  <a class="btn sm" href="#tu-sach">Đặt sách</a>
+</div></nav>
 
-<header class="band hero"><div class="wrap">
+<header class="band" style="padding-bottom:0"><div class="wrap" id="feat"></div></header>
+
+<section class="band intro"><div class="wrap">
   <div>
-    <div class="kicker" id="f-kicker"></div>
-    <h1 id="f-title"></h1>
-    <p class="lead" id="f-lead"></p>
-    <div class="cta"><a class="btn" href="#tu-sach">Xem tủ sách</a><a class="btn ghost" href="#doc-thu">Đọc thử</a></div>
+    <div class="kick" id="i-kick"></div>
+    <h2>Điều trường lớp<br>không dạy bạn<br>về lòng người.</h2>
+    <p>Luật rừng, nhân tâm, tiền bạc và vị thế. Sách viết thẳng, không vỗ về, để bạn nhìn rõ mình đang đứng ở đâu và không ai còn xem mình là con mồi.</p>
+    <div class="cta"><a class="btn" href="#tu-sach">Xem tủ sách →</a><a class="btn ghost" href="#cach-mua">Cách nhận sách</a></div>
   </div>
-  <div><div class="shelf" id="shelf"></div><div class="peak" id="f-peak"></div></div>
-</div></header>
+  <div class="mini">
+    <h3>Nhận sách trong 4 bước</h3>
+    <ol>
+      <li><div>Chọn sách, bấm “Đặt mua”<span>Mỗi quyển có giá riêng ghi trên thẻ.</span></div></li>
+      <li><div>Quét mã QR chuyển khoản<span>Nội dung ghi tên sách + số Zalo của bạn.</span></div></li>
+      <li><div>Nhắn Zalo kèm ảnh giao dịch<span>Để đơn được đối chiếu nhanh.</span></div></li>
+      <li><div>Nhận file PDF qua Zalo hoặc email<span>Đọc trên điện thoại, máy tính, in ra được.</span></div></li>
+    </ol>
+  </div>
+</div></section>
 
-<section class="band" id="tu-sach"><div class="wrap">
-  <div class="sec-h"><h2>Tủ sách</h2><p>Ebook PDF khổ A5, đọc tốt trên điện thoại, máy tính bảng hoặc in ra. Mỗi quyển có câu chuyện, Luật chốt và bài tập thực hành.</p></div>
-  <div class="chips" id="chips" role="group" aria-label="Lọc theo bộ sách"></div>
-  <div class="books" id="books"></div>
+<section class="band" id="tu-sach" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div class="kick">Bộ sưu tập</div><h2 id="c-title"></h2><p>Đọc câu hỏi in nghiêng dưới mỗi tên sách. Câu nào đúng chuyện của bạn, bắt đầu từ quyển đó.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Lọc theo chủ đề"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div class="kick">Định dạng</div><h2>Bạn nhận được gì?</h2><p>Tất cả là ebook PDF khổ A5, tải về máy, đọc tốt trên điện thoại và in ra được.</p></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>SÁCH</th><th>BẢN ĐỌC</th><th>TẢI VỀ</th><th>ĐI KÈM</th></tr></thead><tbody id="tbl"></tbody></table></div>
 </div></section>
 
 <section class="band read" id="doc-thu"><div class="wrap">
-  <div><h2>Đọc thử</h2><p style="color:var(--mute)" id="s-from"></p></div>
+  <div><div class="kick">Đọc thử</div><h2 style="font-size:clamp(30px,4.2vw,46px);margin:8px 0 10px">Đọc vài trang trước khi mua</h2><p style="color:var(--mute)" id="s-from"></p></div>
   <div class="page" id="sample"></div>
 </div></section>
 
-<section class="band order" id="dat-mua"><div class="wrap">
+<section class="band order" id="cach-mua"><div class="wrap">
   <div>
-    <h2>Đặt mua</h2>
+    <div class="kick">Cách nhận sách</div>
+    <h2 style="font-size:clamp(30px,4.2vw,46px);margin:8px 0 18px">Bốn bước, nhận sách qua Zalo</h2>
     <ol class="how">
-      <li><div><b>Chọn sách</b><br><span>Chọn quyển bạn muốn trong Tủ sách, giá ghi trên từng quyển.</span></div></li>
-      <li><div><b>Quét mã QR hoặc chuyển khoản</b><br><span>Nội dung chuyển khoản ghi: <span class="memo">Tên sách + số Zalo của bạn</span>. Ví dụ: <i>Thoat Pham Ky 0912xxxxxx</i></span></div></li>
-      <li><div><b>Nhắn Zalo kèm ảnh chuyển khoản</b><br><span>Sách được gửi qua Zalo hoặc email ngay sau khi xác nhận thanh toán.</span></div></li>
+      <li><div><b>Chọn sách, bấm “Đặt mua”</b><span>Ở mục Bộ sưu tập. Chưa biết chọn quyển nào thì đọc câu hỏi in nghiêng dưới mỗi tên sách.</span></div></li>
+      <li><div><b>Quét mã QR để chuyển khoản</b><span>Mở app ngân hàng, quét mã, nhập đúng số tiền. Nội dung chuyển khoản ghi <span class="memo">Tên sách + số Zalo</span>, ví dụ <i>Thoat Pham Ky 0912xxxxxx</i>.</span></div></li>
+      <li><div><b>Nhắn Zalo kèm ảnh giao dịch</b><span>Gửi ảnh chụp màn hình chuyển khoản tới Zalo bên cạnh để đơn được ghi nhận.</span></div></li>
+      <li><div><b>Nhận sách</b><span>File PDF được gửi qua Zalo hoặc email ngay sau khi đối chiếu giao dịch.</span></div></li>
     </ol>
+    <div class="note">Sách được gửi thủ công sau khi đối chiếu, thường nhanh trong giờ hành chính. Chuyển sai số tiền hoặc sai nội dung, cứ nhắn Zalo kèm ảnh giao dịch để được hỗ trợ.</div>
   </div>
   <div class="pay">
     <img src="qr_vietcombank.png" alt="Mã VietQR Vietcombank, chủ tài khoản HA QUANG THIEN, số tài khoản 1035476729">
@@ -162,59 +212,93 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <dt>Số tài khoản</dt><dd>1035476729</dd>
       <dt>Chủ tài khoản</dt><dd>HA QUANG THIEN</dd>
     </dl>
-    <div class="zalo"><span>Zalo nhận đơn và gửi sách</span><b>0981 258 676</b></div>
+    <a class="zalo" href="https://zalo.me/0981258676" target="_blank" rel="noopener"><span>Zalo nhận đơn và gửi sách</span><b>0981 258 676</b></a>
   </div>
 </div></section>
 
 <section class="band faq" id="hoi-dap"><div class="wrap">
-  <h2>Hỏi đáp</h2>
-  <div>
-    <div class="qa"><b>Sách ở dạng gì?</b><span>Ebook PDF, khổ A5, đọc trên mọi thiết bị và in được. Không phải sách giấy.</span></div>
-    <div class="qa"><b>Bao lâu thì nhận được sách?</b><span>Sau khi xác nhận thanh toán, sách được gửi qua Zalo hoặc email của bạn.</span></div>
-    <div class="qa"><b>Thoát Phàm Ký có mấy phần?</b><span>Thoát Phàm Ký là một quyển gồm 7 phần (Thất Quyển Lột Xác), nên đọc lần lượt từ phần đầu.</span></div>
-    <div class="qa"><b>Sách có phải lời khuyên tài chính hay y tế không?</b><span>Không. Sách chia sẻ góc nhìn và phương pháp tự rèn luyện phổ thông. Khi cần, hãy hỏi chuyên gia.</span></div>
-    <div class="qa"><b>Tôi có được chia sẻ file cho người khác không?</b><span>Sách được bán cho cá nhân người mua. Vui lòng không đăng tải hay phát tán lại.</span></div>
-  </div>
+  <div class="kick">Hỏi đáp</div><h2>Những câu hay được hỏi</h2>
+  <details><summary>Sách ở dạng gì? Có sách giấy không?</summary><p>Ebook PDF khổ A5, đọc trên mọi thiết bị và in được. Không có sách giấy.</p></details>
+  <details><summary>Bao lâu thì nhận được sách?</summary><p>Sau khi đối chiếu giao dịch, sách được gửi qua Zalo hoặc email của bạn, thường trong vài giờ.</p></details>
+  <details><summary>Chuyển khoản rồi mà chưa nhận được sách?</summary><p>Nhắn Zalo 0981 258 676 kèm ảnh giao dịch, bạn sẽ được gửi lại ngay.</p></details>
+  <details><summary>Đọc trên điện thoại được không?</summary><p>Được. Sách dàn trang khổ A5 nên đọc trên điện thoại rất vừa mắt.</p></details>
+  <details><summary>Thoát Phàm Ký có mấy phần?</summary><p>Thoát Phàm Ký là một quyển gồm 7 phần (Thất Quyển Lột Xác), nên đọc lần lượt từ phần đầu.</p></details>
+  <details><summary>Muốn mua nhiều sách cùng lúc?</summary><p>Cộng tổng giá các quyển rồi chuyển khoản một lần, nội dung ghi tên các sách + số Zalo.</p></details>
+  <details><summary>Sách có phải lời khuyên tài chính hay y tế không?</summary><p>Không. Sách chia sẻ góc nhìn và phương pháp tự rèn luyện phổ thông. Khi cần, hãy hỏi chuyên gia.</p></details>
+  <details><summary>Tôi có được chia sẻ file cho người khác không?</summary><p>Sách được bán cho cá nhân người mua. Vui lòng không đăng tải hay phát tán lại.</p></details>
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="wrap"><span id="foot"></span><span>Zalo 0981 258 676 · Ebook PDF · Bản quyền thuộc về tác giả</span></div></footer>
 
+<a class="float" href="https://zalo.me/0981258676" target="_blank" rel="noopener">💬 Zalo hỗ trợ</a>
+<dialog id="dlg"></dialog>
+
 <script>
 {
-/* ===== DỮ LIỆU CỬA HÀNG: thêm sách mới chỉ cần thêm một dòng vào BOOKS ===== */
+/* ===== DỮ LIỆU CỬA HÀNG: thêm sách mới chỉ cần thêm một dòng vào BOOKS (sách đưa lên đầu trang có featured:true) ===== */
 const STORE="Tủ Sách Thoát Phàm";
-const HERO={kicker:"Ebook PDF · Đọc trên mọi thiết bị",title:"Tủ Sách<br>Thoát Phàm",lead:"Những quyển sách viết thẳng, không vỗ về. Thế giới vận hành theo luật rừng: hiểu nó để không ai còn xem mình là con mồi.",peak:"Kệ sách đang được bổ sung thêm"};
-const SAMPLE={from:"Trích Lời mở đầu của Thoát Phàm Ký, Phần I.",title:"Bạn đang ngủ",paras:["Có một kiểu giấc ngủ không cần nhắm mắt.","Bạn vẫn dậy lúc bảy giờ, vẫn đi làm, vẫn lướt điện thoại, vẫn cười với đồng nghiệp. Nhưng năm nay giống năm ngoái. Năm ngoái giống năm kia. Những lời hứa đầu năm, \"năm nay mình sẽ khác\", chết lặng lẽ vào khoảng tháng Ba. Bạn không đau đớn gì cả. Bạn chỉ đang ngủ.","Cuốn sách này không viết ra để làm bạn dễ chịu. Có những trang bạn sẽ thấy khó chịu, thậm chí muốn gấp lại. Đó là dấu hiệu tốt. Người ta chỉ thấy chói mắt khi vừa thức dậy."]};
-const MIN_SPINES=7; /* kệ luôn có ít nhất chừng này gáy; chỗ trống là sách sắp ra mắt */
+const ZALO="0981258676";
+const MIN_CARDS=4; /* lưới luôn đủ chừng này ô; chỗ trống hiện "Sắp ra mắt" */
 const BOOKS=[
- {id:"thoat-pham-ky",cat:"Phát triển bản thân",t:"Thoát Phàm Ký",s:"Thất Quyển Lột Xác: bảy phần, một con đường thoát khỏi sự tầm thường",c:"#0f1f17",c2:"#23402f",p:190,price:289000,k:"Lột xác",d:"Một quyển, bảy phần đi từ trong ra ngoài: tỉnh mộng, rèn thân tâm, nhìn thấu lòng người, tình trường, kỹ năng, tiền bạc và vị thế. 56 chương, mỗi chương có câu chuyện, một Luật và một việc phải làm ngay; cuối sách là trang tổng hợp 56 Luật và bảng tự đánh giá bảy mảnh đất của đời mình.",law:"Không ai đến cứu bạn. Bạn là người duy nhất chịu trách nhiệm cho cuộc đời mình.",chLabel:"phần",ch:["Phần I · Phá Mộng Khai Tâm","Phần II · Kim Thân Thiết Tâm","Phần III · Minh Kính Nhân Tâm","Phần IV · Ái Tình Như Kỳ","Phần V · Thập Niên Ma Kiếm","Phần VI · Kim Tiền Chi Đạo","Phần VII · Đăng Phong Tạo Cực"]},
- {id:"ngu-tam",cat:"Tâm lý ứng dụng",t:"Ngự Tâm Bí Tịch",s:"60 tâm pháp điều khiển lòng người",c:"#240707",c2:"#4a1212",p:307,price:199000,k:"Lòng người",d:"Sáu mươi quy luật tâm lý mà kẻ dẫn dắt đám đông, người bán hàng giỏi và tay thao túng nguy hiểm vẫn dùng mỗi ngày: quyền uy, khan hiếm, mỏ neo, ân tình, kích tướng, im lặng, đọc vị... Mỗi tâm pháp có câu chuyện, phần giải mã, cách vận dụng và phần Phá giải để không bao giờ trở thành con rối của kẻ khác. Kèm 10 tình huống thực chiến, bảng tra 60 tâm pháp và 21 ngày luyện tâm.",law:"Hiểu luật chơi không phải để cầm cương người khác, mà để không ai đặt được dây cương lên cổ mình.",ch:["Mở khoá phòng tuyến tâm lý","Đánh trúng tử huyệt lòng người","Mưu kế đi đường vòng","Ân tình là sợi dây vô hình","Lời nói là dây cương","Cương nhu hợp nhất","Khiến người tự nguyện đi theo","Ván cờ quan hệ","Đọc vị lòng người","Thiên cơ trong chi tiết"]}
+ {id:"ngu-tam",featured:true,released:"3/12/2026",cat:"Tâm lý ứng dụng",t:"Ngự Tâm Bí Tịch",kicker:"Tủ Sách Nhân Tâm · 60 tâm pháp",hook:"Vì sao người khác luôn dắt mũi được bạn?",s:"60 tâm pháp điều khiển lòng người",cover:"covers/ngu-tam.jpg",c:"#240707",c2:"#4a1212",p:307,price:199000,memo:"Ngu Tam",badges:["307 trang"],extra:"10 tình huống thực chiến · bảng tra 60 tâm pháp · 21 ngày luyện tâm",d:"Sáu mươi quy luật tâm lý mà kẻ dẫn dắt đám đông, người bán hàng giỏi và tay thao túng nguy hiểm vẫn dùng mỗi ngày: quyền uy, khan hiếm, mỏ neo, ân tình, kích tướng, im lặng, đọc vị... Mỗi tâm pháp có câu chuyện, phần giải mã, cách vận dụng và phần Phá giải để không bao giờ trở thành con rối của kẻ khác.",law:"Hiểu luật chơi không phải để cầm cương người khác, mà để không ai đặt được dây cương lên cổ mình.",ch:["Mở khoá phòng tuyến tâm lý","Đánh trúng tử huyệt lòng người","Mưu kế đi đường vòng","Ân tình là sợi dây vô hình","Lời nói là dây cương","Cương nhu hợp nhất","Khiến người tự nguyện đi theo","Ván cờ quan hệ","Đọc vị lòng người","Thiên cơ trong chi tiết"]},
+ {id:"thoat-pham-ky",cat:"Phát triển bản thân",t:"Thoát Phàm Ký",kicker:"Thất Quyển Lột Xác · 7 phần",hook:"Năm nay vẫn y hệt năm ngoái, và bạn đã chán làm con mồi?",s:"Bảy phần, một con đường thoát khỏi sự tầm thường",cover:"covers/thoat-pham-ky.jpg",c:"#0f1f17",c2:"#23402f",p:190,price:289000,memo:"Thoat Pham Ky",badges:["Nổi bật","7 phần"],extra:"56 Luật tổng hợp · bảng tự đánh giá bảy mảnh đất · thử thách có bảng theo dõi",d:"Một quyển, bảy phần đi từ trong ra ngoài: tỉnh mộng, rèn thân tâm, nhìn thấu lòng người, tình trường, kỹ năng, tiền bạc và vị thế. 56 chương, mỗi chương có câu chuyện, một Luật và một việc phải làm ngay.",law:"Không ai đến cứu bạn. Bạn là người duy nhất chịu trách nhiệm cho cuộc đời mình.",chLabel:"phần",ch:["Phần I · Phá Mộng Khai Tâm","Phần II · Kim Thân Thiết Tâm","Phần III · Minh Kính Nhân Tâm","Phần IV · Ái Tình Như Kỳ","Phần V · Thập Niên Ma Kiếm","Phần VI · Kim Tiền Chi Đạo","Phần VII · Đăng Phong Tạo Cực"],
+  sample:{from:"Trích Lời mở đầu của Thoát Phàm Ký, Phần I.",title:"Bạn đang ngủ",paras:["Có một kiểu giấc ngủ không cần nhắm mắt.","Bạn vẫn dậy lúc bảy giờ, vẫn đi làm, vẫn lướt điện thoại, vẫn cười với đồng nghiệp. Nhưng năm nay giống năm ngoái. Năm ngoái giống năm kia. Những lời hứa đầu năm, \"năm nay mình sẽ khác\", chết lặng lẽ vào khoảng tháng Ba. Bạn không đau đớn gì cả. Bạn chỉ đang ngủ.","Cuốn sách này không viết ra để làm bạn dễ chịu. Có những trang bạn sẽ thấy khó chịu, thậm chí muốn gấp lại. Đó là dấu hiệu tốt. Người ta chỉ thấy chói mắt khi vừa thức dậy."]}}
 ];
 /* ===== HẾT DỮ LIỆU ===== */
 const $=id=>document.getElementById(id);
 const vnd=x=>x.toLocaleString("vi-VN")+"đ";
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-$("store").textContent=STORE;$("foot").textContent=STORE;
-$("f-kicker").textContent=HERO.kicker;$("f-title").innerHTML=HERO.title;
-$("f-lead").textContent=HERO.lead;$("f-peak").textContent=HERO.peak;
-const total=Math.max(BOOKS.length,MIN_SPINES);
-const hgt=i=>total>1?64+i*(36/(total-1)):90;
-$("shelf").innerHTML=BOOKS.map((b,i)=>`<a class="spine" href="#${b.id}" style="background-color:${b.c2};height:${hgt(i)}%" aria-label="${esc(b.t)}"><span class="n">◆</span><span class="t">${esc(b.t)}</span></a>`).join("")
- +Array.from({length:total-BOOKS.length},(_,j)=>`<span class="spine ghost" style="height:${hgt(BOOKS.length+j)}%" aria-hidden="true"><span class="t">Sắp ra mắt</span></span>`).join("");
-const card=b=>`<article class="book" id="${b.id}" style="--c:${b.c};--c2:${b.c2}">
- <div class="cover"><small>${esc(STORE.toUpperCase())}</small><i>${esc(b.t)}</i><u></u></div>
- <div><div class="ser">${esc(b.cat)}</div><h3>${esc(b.t)}</h3><div class="sub">${esc(b.s)}</div><p>${esc(b.d)}</p>${b.law?`<div class="law">${esc(b.law)}</div>`:""}
- ${b.ch?`<details><summary>Xem ${b.ch.length} ${b.chLabel||"chương"}</summary><ol>${b.ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></details>`:""}
- <div class="meta"><span class="price">${vnd(b.price)}</span><small>${b.p} trang · PDF</small><a class="btn sm" href="#dat-mua">Đặt mua</a></div></div>
-</article>`;
+const cover=b=>b.cover?`<div class="cv" style="--c:${b.c}"><img src="${b.cover}" alt="Bìa sách ${esc(b.t)}" loading="lazy"></div>`:`<div class="cv css" style="--c:${b.c};--c2:${b.c2}"><small>${esc(STORE.toUpperCase())}</small><b>${esc(b.t)}</b><u></u></div>`;
+const fmt=b=>`<div class="fmt"><span>📥 PDF ${b.p} trang · Tải về</span><span>📱 Đọc trên điện thoại</span></div>`;
+$("store").textContent=STORE;$("foot").textContent=STORE;$("i-kick").textContent=STORE;
+/* sách nổi bật đầu trang */
+const F=BOOKS.find(b=>b.featured)||BOOKS[0];
+$("feat").innerHTML=`<div class="feat">${cover(F)}<div>
+ ${F.released?`<div class="pill"><span class="badge new">New</span>Sách mới phát hành ngày ${esc(F.released)}</div>`:""}
+ <div class="kick">${esc(F.kicker)}</div><h1>${esc(F.t)}</h1><div class="hook">${esc(F.hook)}</div>
+ <p>${esc(F.s)}. ${esc(F.extra)}.</p>${fmt(F)}
+ <span class="price">${vnd(F.price)}</span>
+ <div class="cta"><button class="btn" data-buy="${F.id}">Đặt mua</button><button class="btn ghost" data-info="${F.id}">Xem giới thiệu</button>${F.sample?`<a class="btn ghost" href="#doc-thu">▶ Đọc thử</a>`:""}</div></div></div>`;
+/* bộ sưu tập */
+$("c-title").textContent=`${BOOKS.length} quyển, mỗi quyển một nút thắt`;
 const cats=[...new Set(BOOKS.map(b=>b.cat))];
 let filter="all";
-const renderBooks=()=>{$("books").innerHTML=BOOKS.filter(b=>filter==="all"||b.cat===filter).map(card).join("");
+const card=b=>`<article class="card" id="${b.id}">${cover(b)}<div class="body">
+ <div class="bd">${b.released?`<span class="badge new">New</span>`:""}${(b.badges||[]).map(x=>`<span class="badge">${esc(x)}</span>`).join("")}</div>
+ <h3>${esc(b.t)}</h3><div class="hook">${esc(b.hook)}</div>${fmt(b)}
+ <div class="price">${vnd(b.price)}</div>
+ <div class="acts"><button class="btn sm" data-buy="${b.id}">Đặt mua</button><button class="btn sm ghost" data-info="${b.id}">Chi tiết</button></div></div></article>`;
+const renderGrid=()=>{const list=BOOKS.filter(b=>filter==="all"||b.cat===filter);
+ const pad=filter==="all"?Math.max(0,MIN_CARDS-list.length):0;
+ $("grid").innerHTML=list.map(card).join("")+Array.from({length:pad},()=>`<div class="card soon" aria-hidden="true"><i>✦</i><b>Sắp ra mắt</b><span>Sách mới đang được hoàn thiện</span></div>`).join("");
  $("chips").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===filter));};
-$("chips").innerHTML=[["all","Tất cả"],...cats.map(c=>[c,c])].map(([id,nm])=>`<button class="chip" data-id="${esc(id)}" aria-pressed="false">${esc(nm)}</button>`).join("");
-$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){filter=c.dataset.id;renderBooks();}});
-renderBooks();
-$("s-from").textContent=SAMPLE.from;$("sample").innerHTML=`<h3>${esc(SAMPLE.title)}</h3>`+SAMPLE.paras.map(p=>`<p>${esc(p)}</p>`).join("");
+$("chips").innerHTML=[["all","Tất cả",BOOKS.length],...cats.map(c=>[c,c,BOOKS.filter(b=>b.cat===c).length])].map(([id,nm,n])=>`<button class="chip" data-id="${esc(id)}" aria-pressed="false">${esc(nm)}<em>${n}</em></button>`).join("");
+$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){filter=c.dataset.id;renderGrid();}});
+renderGrid();
+/* bảng định dạng */
+$("tbl").innerHTML=BOOKS.map(b=>`<tr><td>${esc(b.t)}<small>${b.p} trang</small></td><td>File PDF khổ A5</td><td class="ok">Tải về được</td><td>${esc(b.extra)}</td></tr>`).join("");
+/* đọc thử */
+const S=(BOOKS.find(b=>b.sample)||{}).sample;
+if(S){$("s-from").textContent=S.from;$("sample").innerHTML=`<h3>${esc(S.title)}</h3>`+S.paras.map(p=>`<p>${esc(p)}</p>`).join("");}
+/* hộp thoại chi tiết + đặt mua */
+const dlg=$("dlg");
+const info=b=>`<div class="dlg"><button class="x" data-close aria-label="Đóng">×</button>${cover(b)}<div>
+ <div class="kick">${esc(b.cat)}</div><h3>${esc(b.t)}</h3><div class="hook">${esc(b.hook)}</div><p>${esc(b.d)}</p>
+ ${b.law?`<div class="law">${esc(b.law)}</div>`:""}
+ ${b.ch?`<b style="font-size:14px">${b.ch.length} ${b.chLabel||"chương"}</b><ol>${b.ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ol>`:""}
+ <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px"><span class="price">${vnd(b.price)}</span><button class="btn" data-buy="${b.id}">Đặt mua</button></div></div></div>`;
+const buy=b=>`<div class="dlg-buy"><button class="x" data-close aria-label="Đóng">×</button>
+ <div class="kick">Đặt mua</div><h3 style="font-size:26px;margin-top:6px">${esc(b.t)}</h3>
+ <img src="qr_vietcombank.png" alt="Mã VietQR Vietcombank 1035476729">
+ <dl class="sum"><dt>Số tiền</dt><dd style="color:#f1d58c;font-size:18px">${vnd(b.price)}</dd><dt>Nội dung</dt><dd><span class="memo">${esc(b.memo)} + số Zalo</span></dd><dt>Tài khoản</dt><dd>1035476729 · Vietcombank</dd><dt>Chủ TK</dt><dd>HA QUANG THIEN</dd></dl>
+ <p style="color:var(--mute);font-size:14px;margin:0 0 14px">Chuyển khoản xong, nhắn Zalo kèm ảnh giao dịch để nhận sách.</p>
+ <a class="btn" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">💬 Gửi ảnh qua Zalo 0981 258 676</a></div>`;
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-buy],[data-info],[data-close]");
+ if(!t){if(e.target===dlg)dlg.close();return;}
+ if(t.dataset.close!==undefined){dlg.close();return;}
+ const b=BOOKS.find(x=>x.id===(t.dataset.buy||t.dataset.info));if(!b)return;
+ dlg.innerHTML=t.dataset.buy?buy(b):info(b);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;});
 }
 </script>
 
