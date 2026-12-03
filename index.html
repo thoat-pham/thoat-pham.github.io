@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Tủ Sách Thoát Phàm: bộ ebook 7 quyển Thoát Phàm Ký – Thất Quyển Lột Xác và Ngự Tâm Bí Tịch – 60 tâm pháp điều khiển lòng người. Đọc thử, mua lẻ hoặc trọn bộ.">
-<title>Tủ Sách Thoát Phàm – Thoát Phàm Ký</title>
+<meta name="description" content="Tủ Sách Thoát Phàm: ebook Thoát Phàm Ký – Thất Quyển Lột Xác và Ngự Tâm Bí Tịch – 60 tâm pháp điều khiển lòng người. Đọc thử và đặt mua.">
+<title>Tủ Sách Thoát Phàm</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -40,10 +40,11 @@ nav a:hover{color:var(--ink)}
 .hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:20px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .shelf{display:flex;align-items:flex-end;gap:clamp(5px,1vw,10px);height:clamp(300px,38vw,440px);border-bottom:10px solid #3b2f1f;box-shadow:0 14px 0 -4px #241c12;padding-inline:4px}
-.spine{flex:1;position:relative;overflow:hidden;border-radius:3px 3px 0 0;text-decoration:none;display:flex;flex-direction:column;align-items:center;padding:12px 2px;background-image:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 30%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.4));transition:transform .25s}
+.spine{flex:0 1 70px;position:relative;overflow:hidden;border-radius:3px 3px 0 0;text-decoration:none;display:flex;flex-direction:column;align-items:center;padding:12px 2px;background-image:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 30%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.4));transition:transform .25s}
 .spine:hover{transform:translateY(-8px)}
 .spine .n{font-family:"Cormorant Garamond",serif;font-size:clamp(16px,2vw,22px);color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:6px;margin-bottom:10px}
 .spine .t{writing-mode:vertical-rl;font-family:"Cormorant Garamond",serif;font-size:clamp(12px,1.45vw,18px);color:#f2e3b8;letter-spacing:.06em;white-space:nowrap}
+.spine.ghost{background:none;border:1px dashed rgba(212,173,85,.35);border-bottom:0;pointer-events:none}.spine.ghost .t{color:rgba(212,173,85,.45)}.spine.ghost::after{display:none}
 .spine::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:2px;background:var(--gold);opacity:.6}
 .peak{font-size:13px;color:var(--mute);text-align:right;margin-top:16px}
 .route{background:var(--bg2);border-block:1px solid var(--line)}
@@ -122,30 +123,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 
 
-<nav><div class="wrap"><b id="store"></b><a href="#tu-sach">Tủ sách</a><a href="#tron-bo">Trọn bộ</a><a href="#doc-thu">Đọc thử</a><a href="#hoi-dap">Hỏi đáp</a><a class="btn sm" href="#dat-mua">Đặt mua</a></div></nav>
+<nav><div class="wrap"><b id="store"></b><a href="#tu-sach">Tủ sách</a><a href="#doc-thu">Đọc thử</a><a href="#hoi-dap">Hỏi đáp</a><a class="btn sm" href="#dat-mua">Đặt mua</a></div></nav>
 
 <header class="band hero"><div class="wrap">
   <div>
     <div class="kicker" id="f-kicker"></div>
     <h1 id="f-title"></h1>
     <p class="lead" id="f-lead"></p>
-    <div class="cta"><a class="btn" href="#tron-bo" id="f-buy"></a><a class="btn ghost" href="#tu-sach">Xem tủ sách</a></div>
+    <div class="cta"><a class="btn" href="#tu-sach">Xem tủ sách</a><a class="btn ghost" href="#doc-thu">Đọc thử</a></div>
   </div>
   <div><div class="shelf" id="shelf"></div><div class="peak" id="f-peak"></div></div>
 </div></header>
-
-<section class="band route" id="lo-trinh"><div class="wrap">
-  <div><h2 id="r-title"></h2><p class="intro" id="r-intro"></p></div>
-  <div class="steps" id="steps"></div>
-</div></section>
 
 <section class="band" id="tu-sach"><div class="wrap">
   <div class="sec-h"><h2>Tủ sách</h2><p>Ebook PDF khổ A5, đọc tốt trên điện thoại, máy tính bảng hoặc in ra. Mỗi quyển có câu chuyện, Luật chốt và bài tập thực hành.</p></div>
   <div class="chips" id="chips" role="group" aria-label="Lọc theo bộ sách"></div>
   <div class="books" id="books"></div>
 </div></section>
-
-<section class="band combos" id="tron-bo"><div class="wrap" id="combos"></div></section>
 
 <section class="band read" id="doc-thu"><div class="wrap">
   <div><h2>Đọc thử</h2><p style="color:var(--mute)" id="s-from"></p></div>
@@ -156,8 +150,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
     <h2>Đặt mua</h2>
     <ol class="how">
-      <li><div><b>Chọn sách</b><br><span>Thoát Phàm Ký bán trọn bộ 7 quyển. Các sách khác bán theo từng quyển.</span></div></li>
-      <li><div><b>Quét mã QR hoặc chuyển khoản</b><br><span>Nội dung chuyển khoản ghi: <span class="memo">Tên sách + số Zalo của bạn</span>. Ví dụ: <i>Tron bo Thoat Pham 0912xxxxxx</i></span></div></li>
+      <li><div><b>Chọn sách</b><br><span>Chọn quyển bạn muốn trong Tủ sách, giá ghi trên từng quyển.</span></div></li>
+      <li><div><b>Quét mã QR hoặc chuyển khoản</b><br><span>Nội dung chuyển khoản ghi: <span class="memo">Tên sách + số Zalo của bạn</span>. Ví dụ: <i>Thoat Pham Ky 0912xxxxxx</i></span></div></li>
       <li><div><b>Nhắn Zalo kèm ảnh chuyển khoản</b><br><span>Sách được gửi qua Zalo hoặc email ngay sau khi xác nhận thanh toán.</span></div></li>
     </ol>
   </div>
@@ -177,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
     <div class="qa"><b>Sách ở dạng gì?</b><span>Ebook PDF, khổ A5, đọc trên mọi thiết bị và in được. Không phải sách giấy.</span></div>
     <div class="qa"><b>Bao lâu thì nhận được sách?</b><span>Sau khi xác nhận thanh toán, sách được gửi qua Zalo hoặc email của bạn.</span></div>
-    <div class="qa"><b>Có cần đọc theo thứ tự không?</b><span>Nên đọc từ quyển đầu tiên. Bộ Thoát Phàm Ký chỉ bán trọn bộ 7 quyển, không bán lẻ.</span></div>
+    <div class="qa"><b>Thoát Phàm Ký có mấy phần?</b><span>Thoát Phàm Ký là một quyển gồm 7 phần (Thất Quyển Lột Xác), nên đọc lần lượt từ phần đầu.</span></div>
     <div class="qa"><b>Sách có phải lời khuyên tài chính hay y tế không?</b><span>Không. Sách chia sẻ góc nhìn và phương pháp tự rèn luyện phổ thông. Khi cần, hãy hỏi chuyên gia.</span></div>
     <div class="qa"><b>Tôi có được chia sẻ file cho người khác không?</b><span>Sách được bán cho cá nhân người mua. Vui lòng không đăng tải hay phát tán lại.</span></div>
   </div>
@@ -187,63 +181,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 {
-/* ===== DỮ LIỆU CỬA HÀNG: thêm sách mới chỉ cần thêm vào SERIES (hoặc một bộ chỉ có 1 quyển) ===== */
+/* ===== DỮ LIỆU CỬA HÀNG: thêm sách mới chỉ cần thêm một dòng vào BOOKS ===== */
 const STORE="Tủ Sách Thoát Phàm";
-const FEATURED="tpk";
-const SERIES=[
- {id:"tpk",name:"Thoát Phàm Ký",tag:"Thất Quyển Lột Xác",comboOnly:true,
-  lead:"Bảy quyển sách, một con đường thoát khỏi sự tầm thường. Thế giới vận hành theo luật rừng. Bộ sách này dạy bạn trở nên đủ mạnh để không ai còn xem mình là con mồi.",
-  peak:"Bảy bậc, từ lúc tỉnh mộng đến khi đứng trên đỉnh núi",
-  routeTitle:"Lộ trình bảy chặng",
-  routeIntro:"Mỗi quyển là một chặng, đi theo thứ tự từ trong ra ngoài. Mỗi chương khép lại bằng một Luật và một việc phải làm ngay. Mỗi quyển kết thúc bằng một thử thách có bảng theo dõi.",
-  combo:{price:289000,items:["Bản gộp 190 trang có bìa riêng, lời ngỏ và mục lục tổng","Kèm gói 7 file PDF riêng lẻ để đọc từng quyển","Trang tổng hợp 56 Luật của cả bộ ở cuối Quyển VII","Bảng tự đánh giá bảy mảnh đất của đời mình, trước và sau hành trình"]},
-  sample:{from:"Trích Lời mở đầu của Quyển I, Phá Mộng Khai Tâm.",title:"Bạn đang ngủ",paras:["Có một kiểu giấc ngủ không cần nhắm mắt.","Bạn vẫn dậy lúc bảy giờ, vẫn đi làm, vẫn lướt điện thoại, vẫn cười với đồng nghiệp. Nhưng năm nay giống năm ngoái. Năm ngoái giống năm kia. Những lời hứa đầu năm, \"năm nay mình sẽ khác\", chết lặng lẽ vào khoảng tháng Ba. Bạn không đau đớn gì cả. Bạn chỉ đang ngủ.","Cuốn sách này không viết ra để làm bạn dễ chịu. Có những trang bạn sẽ thấy khó chịu, thậm chí muốn gấp lại. Đó là dấu hiệu tốt. Người ta chỉ thấy chói mắt khi vừa thức dậy."]},
-  books:[
-   {n:"I",t:"Phá Mộng Khai Tâm",s:"Thức tỉnh: thế giới không nợ bạn điều gì",c:"#0f1f17",c2:"#23402f",p:31,price:39000,k:"Tỉnh mộng",d:"Đánh thức bạn khỏi giấc mộng: luật rừng, bảy kiểu tư duy của bầy cừu, chiếc lồng ấm, và bản đồ bảy mảnh đất của đời mình.",law:"Không ai đến cứu bạn. Bạn là người duy nhất chịu trách nhiệm cho cuộc đời mình.",ch:["Không ai đến cứu bạn","Luật rừng","Đừng đòi công bằng","Bảy kiểu tư duy của bầy cừu","Chiếc lồng ấm","Hai sợi xích vô hình","Lương thiện phải có nanh","Bản đồ chuỗi thức ăn"]},
-   {n:"II",t:"Kim Thân Thiết Tâm",s:"Thân vững như vàng, tâm cứng như thép",c:"#131c26",c2:"#2a3b4d",p:28,price:89000,k:"Thân tâm",d:"Rèn cơ thể và nội tâm của kẻ mạnh: dáng đứng, giấc ngủ, ăn luyện, cảm xúc không bị giật dây, tự ám thị và sức chịu cô độc.",law:"Ai khiến bạn mất bình tĩnh là người đang điều khiển bạn.",ch:["Kẻ yếu lộ ra từ dáng đứng","Giấc ngủ của kẻ mạnh","Ăn, luyện, chỉn chu","Cảm xúc lạnh là vũ khí","Tự trọng thật và tự trọng giả","Tự ám thị và con mắt huyền học","Mài kiếm trong cô độc","Thử thách luyện thân tâm"]},
-   {n:"III",t:"Minh Kính Nhân Tâm",s:"Lấy gương sáng soi lòng người",c:"#1e1224",c2:"#432a4e",p:27,price:89000,k:"Nhân tâm",d:"Nhìn thấu lòng người: mềm nắn rắn buông, chữ \"không\", giữ bài trong tay áo, bảy sợi dây vô hình và cách chọn bầy.",law:"Người không biết nói \"không\" là người cho thuê cuộc đời mình miễn phí.",ch:["Nhân tính không phải tờ giấy trắng","Mềm nắn, rắn buông","Chữ \"không\" đáng giá ngàn vàng","Giữ bài trong tay áo","Đừng để ai kéo bạn xuống đáy","Đọc người qua những điều họ không nói","Bảy sợi dây vô hình","Chọn bầy để cùng đi xa"]},
-   {n:"IV",t:"Ái Tình Như Kỳ",s:"Tình trường như ván cờ: yêu bằng tim, chọn bằng trí",c:"#2a0c16",c2:"#5c1f31",p:26,price:89000,k:"Tình trường",d:"Tình yêu là trao đổi giá trị: khác biệt nam nữ, chọn bạn đời, đừng quỳ gối, nhận mặt kẻ săn tình, giữ lửa và hôn nhân.",law:"Không ai yêu một người đã đánh mất chính mình.",ch:["Tình yêu là cuộc trao đổi giá trị","Hai thế giới: đàn ông và đàn bà","Chọn người là chọn số phận","Kẻ quỳ gối không bao giờ được yêu","Nhận mặt kẻ săn tình","Nghệ thuật giữ lửa","Hôn nhân: những sự thật không ai nói","Khi ván cờ thua: đứng dậy như kẻ mạnh"]},
-   {n:"V",t:"Thập Niên Ma Kiếm",s:"Mười năm mài một thanh kiếm",c:"#221b12",c2:"#4a3c29",p:26,price:89000,k:"Kỹ năng",d:"Kỷ luật thành bản năng, một kỹ năng sắc như dao, biết bán, luật ngầm nơi công sở, quý nhân và lò rèn của đời mình.",law:"Kẻ yếu dựa vào động lực. Kẻ mạnh dựa vào hệ thống.",ch:["Kỷ luật là bản năng sinh tồn","Đừng đợi hoàn hảo","Một kỹ năng sắc như dao","Biết bán mới có tiền","Luật ngầm nơi công sở","Quý nhân không đến với kẻ đứng yên","Tìm lò rèn của đời mình","Những bước đầu tiên của mười năm"]},
-   {n:"VI",t:"Kim Tiền Chi Đạo",s:"Đạo của đồng tiền và cách không bị lùa",c:"#17140c",c2:"#3a3320",p:25,price:89000,k:"Tiền bạc",d:"Nghĩ đúng về tiền, nhận mặt đa cấp, coin rác, khoá học làm giàu, tín dụng đen; giữ tiền, nuôi tiền và những lằn ranh đỏ.",law:"Ai hứa với bạn \"lãi cao mà chắc chắn\" là đang muốn ăn tiền của bạn.",ch:["Có tiền là đạo đức lớn nhất","Hai cách nghĩ về tiền","Không có bữa trưa nào miễn phí","Lò mổ gà","Vay và cho vay","Giữ tiền, nuôi tiền","Giàu thì giấu","Lằn ranh đỏ"]},
-   {n:"VII",t:"Đăng Phong Tạo Cực",s:"Lên tới đỉnh núi, đạt tới tột bậc",c:"#1a1c38",c2:"#3d4274",p:23,price:89000,k:"Vị thế",d:"Định giá chính mình, xây một cái nhãn, biến sở trường thành sản nghiệp, nắm lưu lượng, vào vòng tròn cao hơn và dùng người.",law:"Lên đỉnh nhờ leo. Đứng được trên đỉnh nhờ không bao giờ ngừng leo.",ch:["Con người cũng là hàng hoá","Nhãn là danh tính","Biến sở trường thành sản nghiệp","Lưu lượng là mỏ vàng mới","Vòng tròn trên đỉnh núi","Dùng người như người cầm quân","Đỉnh núi trơn trượt","Sau cơn bão: từ cừu thành sói"]}
-  ]},
- {id:"nhantam",name:"Tủ Sách Nhân Tâm",tag:"Tâm lý ứng dụng",
-  books:[
-   {n:"I",t:"Ngự Tâm Bí Tịch",s:"60 tâm pháp điều khiển lòng người",c:"#240707",c2:"#4a1212",p:307,price:199000,k:"Lòng người",d:"Sáu mươi quy luật tâm lý mà kẻ dẫn dắt đám đông, người bán hàng giỏi và tay thao túng nguy hiểm vẫn dùng mỗi ngày: quyền uy, khan hiếm, mỏ neo, ân tình, kích tướng, im lặng, đọc vị... Mỗi tâm pháp có câu chuyện, phần giải mã, cách vận dụng và phần Phá giải để không bao giờ trở thành con rối của kẻ khác. Kèm 10 tình huống thực chiến, bảng tra 60 tâm pháp và 21 ngày luyện tâm.",law:"Hiểu luật chơi không phải để cầm cương người khác, mà để không ai đặt được dây cương lên cổ mình.",ch:["Mở khoá phòng tuyến tâm lý","Đánh trúng tử huyệt lòng người","Mưu kế đi đường vòng","Ân tình là sợi dây vô hình","Lời nói là dây cương","Cương nhu hợp nhất","Khiến người tự nguyện đi theo","Ván cờ quan hệ","Đọc vị lòng người","Thiên cơ trong chi tiết"]}
-  ]}
+const HERO={kicker:"Ebook PDF · Đọc trên mọi thiết bị",title:"Tủ Sách<br>Thoát Phàm",lead:"Những quyển sách viết thẳng, không vỗ về. Thế giới vận hành theo luật rừng: hiểu nó để không ai còn xem mình là con mồi.",peak:"Kệ sách đang được bổ sung thêm"};
+const SAMPLE={from:"Trích Lời mở đầu của Thoát Phàm Ký, Phần I.",title:"Bạn đang ngủ",paras:["Có một kiểu giấc ngủ không cần nhắm mắt.","Bạn vẫn dậy lúc bảy giờ, vẫn đi làm, vẫn lướt điện thoại, vẫn cười với đồng nghiệp. Nhưng năm nay giống năm ngoái. Năm ngoái giống năm kia. Những lời hứa đầu năm, \"năm nay mình sẽ khác\", chết lặng lẽ vào khoảng tháng Ba. Bạn không đau đớn gì cả. Bạn chỉ đang ngủ.","Cuốn sách này không viết ra để làm bạn dễ chịu. Có những trang bạn sẽ thấy khó chịu, thậm chí muốn gấp lại. Đó là dấu hiệu tốt. Người ta chỉ thấy chói mắt khi vừa thức dậy."]};
+const MIN_SPINES=7; /* kệ luôn có ít nhất chừng này gáy; chỗ trống là sách sắp ra mắt */
+const BOOKS=[
+ {id:"thoat-pham-ky",cat:"Phát triển bản thân",t:"Thoát Phàm Ký",s:"Thất Quyển Lột Xác: bảy phần, một con đường thoát khỏi sự tầm thường",c:"#0f1f17",c2:"#23402f",p:190,price:289000,k:"Lột xác",d:"Một quyển, bảy phần đi từ trong ra ngoài: tỉnh mộng, rèn thân tâm, nhìn thấu lòng người, tình trường, kỹ năng, tiền bạc và vị thế. 56 chương, mỗi chương có câu chuyện, một Luật và một việc phải làm ngay; cuối sách là trang tổng hợp 56 Luật và bảng tự đánh giá bảy mảnh đất của đời mình.",law:"Không ai đến cứu bạn. Bạn là người duy nhất chịu trách nhiệm cho cuộc đời mình.",chLabel:"phần",ch:["Phần I · Phá Mộng Khai Tâm","Phần II · Kim Thân Thiết Tâm","Phần III · Minh Kính Nhân Tâm","Phần IV · Ái Tình Như Kỳ","Phần V · Thập Niên Ma Kiếm","Phần VI · Kim Tiền Chi Đạo","Phần VII · Đăng Phong Tạo Cực"]},
+ {id:"ngu-tam",cat:"Tâm lý ứng dụng",t:"Ngự Tâm Bí Tịch",s:"60 tâm pháp điều khiển lòng người",c:"#240707",c2:"#4a1212",p:307,price:199000,k:"Lòng người",d:"Sáu mươi quy luật tâm lý mà kẻ dẫn dắt đám đông, người bán hàng giỏi và tay thao túng nguy hiểm vẫn dùng mỗi ngày: quyền uy, khan hiếm, mỏ neo, ân tình, kích tướng, im lặng, đọc vị... Mỗi tâm pháp có câu chuyện, phần giải mã, cách vận dụng và phần Phá giải để không bao giờ trở thành con rối của kẻ khác. Kèm 10 tình huống thực chiến, bảng tra 60 tâm pháp và 21 ngày luyện tâm.",law:"Hiểu luật chơi không phải để cầm cương người khác, mà để không ai đặt được dây cương lên cổ mình.",ch:["Mở khoá phòng tuyến tâm lý","Đánh trúng tử huyệt lòng người","Mưu kế đi đường vòng","Ân tình là sợi dây vô hình","Lời nói là dây cương","Cương nhu hợp nhất","Khiến người tự nguyện đi theo","Ván cờ quan hệ","Đọc vị lòng người","Thiên cơ trong chi tiết"]}
 ];
 /* ===== HẾT DỮ LIỆU ===== */
 const $=id=>document.getElementById(id);
 const vnd=x=>x.toLocaleString("vi-VN")+"đ";
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const F=SERIES.find(s=>s.id===FEATURED)||SERIES[0];
 $("store").textContent=STORE;$("foot").textContent=STORE;
-$("f-kicker").textContent="Bộ sách nổi bật · "+F.tag;
-$("f-title").innerHTML=esc(F.name).replace(" ","<br>");
-$("f-lead").textContent=F.lead;$("f-peak").textContent=F.peak;
-$("f-buy").textContent=F.combo?"Mua trọn bộ "+vnd(F.combo.price):"Xem bộ sách";
-const n=F.books.length;
-$("shelf").innerHTML=F.books.map((b,i)=>`<a class="spine" href="#${F.id}-${i+1}" style="background-color:${b.c2};height:${n>1?64+i*(36/(n-1)):90}%" aria-label="Quyển ${b.n}: ${esc(b.t)}"><span class="n">${b.n}</span><span class="t">${esc(b.t)}</span></a>`).join("");
-$("r-title").textContent=F.routeTitle;$("r-intro").textContent=F.routeIntro;
-$("steps").innerHTML=F.books.map(b=>`<div class="step" style="--c:${b.c2}"><b>${b.n}</b><em>${esc(b.k)}</em></div>`).join("");
-const card=(s,b,i)=>`<article class="book" id="${s.id}-${i+1}" style="--c:${b.c};--c2:${b.c2}">
- <div class="cover"><small>${esc(s.name.toUpperCase())}</small><i>${esc(b.t)}</i><u></u></div>
- <div><div class="ser">${esc(s.name)}${s.books.length>1?" · Quyển "+b.n:""}</div><h3>${esc(b.t)}</h3><div class="sub">${esc(b.s)}</div><p>${esc(b.d)}</p>${b.law?`<div class="law">${esc(b.law)}</div>`:""}
- ${b.ch?`<details><summary>Xem ${b.ch.length} chương</summary><ol>${b.ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></details>`:""}
- <div class="meta">${s.comboOnly?`<span class="price">Trong trọn bộ</span><small>${b.p} trang · PDF</small><a class="btn sm" href="#tron-bo">Xem trọn bộ</a>`:`<span class="price">${vnd(b.price)}</span><small>${b.p} trang · PDF</small><a class="btn sm" href="#dat-mua">Đặt mua</a>`}</div></div>
+$("f-kicker").textContent=HERO.kicker;$("f-title").innerHTML=HERO.title;
+$("f-lead").textContent=HERO.lead;$("f-peak").textContent=HERO.peak;
+const total=Math.max(BOOKS.length,MIN_SPINES);
+const hgt=i=>total>1?64+i*(36/(total-1)):90;
+$("shelf").innerHTML=BOOKS.map((b,i)=>`<a class="spine" href="#${b.id}" style="background-color:${b.c2};height:${hgt(i)}%" aria-label="${esc(b.t)}"><span class="n">◆</span><span class="t">${esc(b.t)}</span></a>`).join("")
+ +Array.from({length:total-BOOKS.length},(_,j)=>`<span class="spine ghost" style="height:${hgt(BOOKS.length+j)}%" aria-hidden="true"><span class="t">Sắp ra mắt</span></span>`).join("");
+const card=b=>`<article class="book" id="${b.id}" style="--c:${b.c};--c2:${b.c2}">
+ <div class="cover"><small>${esc(STORE.toUpperCase())}</small><i>${esc(b.t)}</i><u></u></div>
+ <div><div class="ser">${esc(b.cat)}</div><h3>${esc(b.t)}</h3><div class="sub">${esc(b.s)}</div><p>${esc(b.d)}</p>${b.law?`<div class="law">${esc(b.law)}</div>`:""}
+ ${b.ch?`<details><summary>Xem ${b.ch.length} ${b.chLabel||"chương"}</summary><ol>${b.ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></details>`:""}
+ <div class="meta"><span class="price">${vnd(b.price)}</span><small>${b.p} trang · PDF</small><a class="btn sm" href="#dat-mua">Đặt mua</a></div></div>
 </article>`;
+const cats=[...new Set(BOOKS.map(b=>b.cat))];
 let filter="all";
-const renderBooks=()=>{$("books").innerHTML=SERIES.filter(s=>filter==="all"||s.id===filter).map(s=>s.books.map((b,i)=>card(s,b,i)).join("")).join("");
+const renderBooks=()=>{$("books").innerHTML=BOOKS.filter(b=>filter==="all"||b.cat===filter).map(card).join("");
  $("chips").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===filter));};
-$("chips").innerHTML=[{id:"all",name:"Tất cả"},...SERIES].map(s=>`<button class="chip" id="chip-${s.id}" data-id="${s.id}" aria-pressed="false">${esc(s.name)}</button>`).join("");
+$("chips").innerHTML=[["all","Tất cả"],...cats.map(c=>[c,c])].map(([id,nm])=>`<button class="chip" data-id="${esc(id)}" aria-pressed="false">${esc(nm)}</button>`).join("");
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){filter=c.dataset.id;renderBooks();}});
 renderBooks();
-$("combos").innerHTML=SERIES.filter(s=>s.combo).map(s=>{const sum=s.books.reduce((a,b)=>a+b.price,0);return `<div class="combo">
- <div><h3>Trọn bộ ${esc(s.name)}</h3><ul>${s.combo.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
- <div class="pricebox"><div>${s.comboOnly?`Trọn bộ ${s.books.length} quyển, chỉ bán theo bộ`:`Mua lẻ cả ${s.books.length} quyển: <s>${vnd(sum)}</s>`}</div><div class="big">${vnd(s.combo.price)}</div>
- ${s.comboOnly?"":`<div class="save">Tiết kiệm ${vnd(sum-s.combo.price)}</div>`}<br><a class="btn" href="#dat-mua">Đặt mua trọn bộ</a></div></div>`;}).join("");
-const S=F.sample;
-if(S){$("s-from").textContent=S.from;$("sample").innerHTML=`<h3>${esc(S.title)}</h3>`+S.paras.map(p=>`<p>${esc(p)}</p>`).join("");}
+$("s-from").textContent=SAMPLE.from;$("sample").innerHTML=`<h3>${esc(SAMPLE.title)}</h3>`+SAMPLE.paras.map(p=>`<p>${esc(p)}</p>`).join("");
 }
 </script>
 
