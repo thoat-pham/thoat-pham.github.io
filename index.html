@@ -108,6 +108,9 @@ nav a.l:hover{color:var(--ink)}
 .how b{font-family:Lora,serif;font-size:19px}
 .how span{color:var(--mute);display:block;margin-top:4px}
 .how span .memo{display:inline}
+.dlg-buy img{min-height:220px}
+.qr-warn{font-size:13px;color:#f0a58f;margin:-6px 0 10px}
+.cp{font:500 12px "Be Vietnam Pro";background:#2a2418;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:4px}
 .memo{font-family:ui-monospace,Consolas,monospace;background:#241f15;border:1px dashed var(--gold2);color:#f1d58c;padding:1px 6px;border-radius:5px;font-size:14px}
 .note{margin-top:14px;border-left:3px solid var(--gold2);background:#17140e;padding:12px 16px;color:var(--mute);font-size:14px;border-radius:0 10px 10px 0}
 .pay{border:1px solid #4a3d24;border-radius:20px;background:var(--card);padding:22px;text-align:center}
@@ -170,7 +173,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
     <h3>Nhận sách trong 4 bước</h3>
     <ol>
       <li><div>Chọn sách, bấm “Đặt mua”<span>Mỗi quyển có giá riêng ghi trên thẻ.</span></div></li>
-      <li><div>Quét mã QR chuyển khoản<span>Nội dung ghi tên sách + số Zalo của bạn.</span></div></li>
+      <li><div>Quét mã QR chuyển khoản<span>QR tự điền sẵn số tiền và nội dung có tên sách.</span></div></li>
       <li><div>Nhắn Zalo kèm ảnh giao dịch<span>Để đơn được đối chiếu nhanh.</span></div></li>
       <li><div>Nhận file PDF qua Zalo hoặc email<span>Đọc trên điện thoại, máy tính, in ra được.</span></div></li>
     </ol>
@@ -199,8 +202,8 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
     <h2 style="font-size:clamp(30px,4.2vw,46px);margin:8px 0 18px">Bốn bước, nhận sách qua Zalo</h2>
     <ol class="how">
       <li><div><b>Chọn sách, bấm “Đặt mua”</b><span>Ở mục Bộ sưu tập. Chưa biết chọn quyển nào thì đọc câu hỏi in nghiêng dưới mỗi tên sách.</span></div></li>
-      <li><div><b>Quét mã QR để chuyển khoản</b><span>Mở app ngân hàng, quét mã, nhập đúng số tiền. Nội dung chuyển khoản ghi <span class="memo">Tên sách + số Zalo</span>, ví dụ <i>Thoat Pham Ky 0912xxxxxx</i>.</span></div></li>
-      <li><div><b>Nhắn Zalo kèm ảnh giao dịch</b><span>Gửi ảnh chụp màn hình chuyển khoản tới Zalo bên cạnh để đơn được ghi nhận.</span></div></li>
+      <li><div><b>Quét mã QR để chuyển khoản</b><span>Bấm “Đặt mua” để hiện mã QR riêng cho quyển bạn chọn: số tiền và nội dung (tên sách + mã đơn, ví dụ <span class="memo">Thoat Pham Ky K7Q2M</span>) đã điền sẵn, chỉ cần quét và xác nhận.</span></div></li>
+      <li><div><b>Nhắn Zalo kèm ảnh giao dịch</b><span>Gửi mã đơn và ảnh chụp màn hình chuyển khoản tới Zalo bên cạnh để đơn được ghi nhận.</span></div></li>
       <li><div><b>Nhận sách</b><span>File PDF được gửi qua Zalo hoặc email ngay sau khi đối chiếu giao dịch.</span></div></li>
     </ol>
     <div class="note">Sách được gửi thủ công sau khi đối chiếu, thường nhanh trong giờ hành chính. Chuyển sai số tiền hoặc sai nội dung, cứ nhắn Zalo kèm ảnh giao dịch để được hỗ trợ.</div>
@@ -223,7 +226,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
   <details><summary>Chuyển khoản rồi mà chưa nhận được sách?</summary><p>Nhắn Zalo 0981 258 676 kèm ảnh giao dịch, bạn sẽ được gửi lại ngay.</p></details>
   <details><summary>Đọc trên điện thoại được không?</summary><p>Được. Sách dàn trang khổ A5 nên đọc trên điện thoại rất vừa mắt.</p></details>
   <details><summary>Thoát Phàm Ký có mấy phần?</summary><p>Thoát Phàm Ký là một quyển gồm 7 phần (Thất Quyển Lột Xác), nên đọc lần lượt từ phần đầu.</p></details>
-  <details><summary>Muốn mua nhiều sách cùng lúc?</summary><p>Cộng tổng giá các quyển rồi chuyển khoản một lần, nội dung ghi tên các sách + số Zalo.</p></details>
+  <details><summary>Muốn mua nhiều sách cùng lúc?</summary><p>Bấm “Đặt mua” và chuyển khoản riêng cho từng quyển, mỗi quyển có mã QR và mã đơn riêng. Hoặc nhắn Zalo để được gửi một mã QR chung.</p></details>
   <details><summary>Sách có phải lời khuyên tài chính hay y tế không?</summary><p>Không. Sách chia sẻ góc nhìn và phương pháp tự rèn luyện phổ thông. Khi cần, hãy hỏi chuyên gia.</p></details>
   <details><summary>Tôi có được chia sẻ file cho người khác không?</summary><p>Sách được bán cho cá nhân người mua. Vui lòng không đăng tải hay phát tán lại.</p></details>
 </div></section>
@@ -240,8 +243,8 @@ const STORE="Tủ Sách Thoát Phàm";
 const ZALO="0981258676";
 const MIN_CARDS=4; /* lưới luôn đủ chừng này ô; chỗ trống hiện "Sắp ra mắt" */
 const BOOKS=[
- {id:"ngu-tam",featured:true,released:"3/12/2026",cat:"Tâm lý ứng dụng",t:"Ngự Tâm Bí Tịch",kicker:"Tủ Sách Nhân Tâm · 60 tâm pháp",hook:"Vì sao người khác luôn dắt mũi được bạn?",s:"60 tâm pháp điều khiển lòng người",cover:"covers/ngu-tam.jpg",c:"#240707",c2:"#4a1212",p:307,price:199000,memo:"Ngu Tam",badges:["307 trang"],extra:"10 tình huống thực chiến · bảng tra 60 tâm pháp · 21 ngày luyện tâm",d:"Sáu mươi quy luật tâm lý mà kẻ dẫn dắt đám đông, người bán hàng giỏi và tay thao túng nguy hiểm vẫn dùng mỗi ngày: quyền uy, khan hiếm, mỏ neo, ân tình, kích tướng, im lặng, đọc vị... Mỗi tâm pháp có câu chuyện, phần giải mã, cách vận dụng và phần Phá giải để không bao giờ trở thành con rối của kẻ khác.",law:"Hiểu luật chơi không phải để cầm cương người khác, mà để không ai đặt được dây cương lên cổ mình.",ch:["Mở khoá phòng tuyến tâm lý","Đánh trúng tử huyệt lòng người","Mưu kế đi đường vòng","Ân tình là sợi dây vô hình","Lời nói là dây cương","Cương nhu hợp nhất","Khiến người tự nguyện đi theo","Ván cờ quan hệ","Đọc vị lòng người","Thiên cơ trong chi tiết"]},
- {id:"thoat-pham-ky",cat:"Phát triển bản thân",t:"Thoát Phàm Ký",kicker:"Thất Quyển Lột Xác · 7 phần",hook:"Năm nay vẫn y hệt năm ngoái, và bạn đã chán làm con mồi?",s:"Bảy phần, một con đường thoát khỏi sự tầm thường",cover:"covers/thoat-pham-ky.jpg",c:"#0f1f17",c2:"#23402f",p:190,price:289000,memo:"Thoat Pham Ky",badges:["Nổi bật","7 phần"],extra:"56 Luật tổng hợp · bảng tự đánh giá bảy mảnh đất · thử thách có bảng theo dõi",d:"Một quyển, bảy phần đi từ trong ra ngoài: tỉnh mộng, rèn thân tâm, nhìn thấu lòng người, tình trường, kỹ năng, tiền bạc và vị thế. 56 chương, mỗi chương có câu chuyện, một Luật và một việc phải làm ngay.",law:"Không ai đến cứu bạn. Bạn là người duy nhất chịu trách nhiệm cho cuộc đời mình.",chLabel:"phần",ch:["Phần I · Phá Mộng Khai Tâm","Phần II · Kim Thân Thiết Tâm","Phần III · Minh Kính Nhân Tâm","Phần IV · Ái Tình Như Kỳ","Phần V · Thập Niên Ma Kiếm","Phần VI · Kim Tiền Chi Đạo","Phần VII · Đăng Phong Tạo Cực"],
+ {id:"ngu-tam",featured:true,released:"3/12/2026",cat:"Tâm lý ứng dụng",t:"Ngự Tâm Bí Tịch",kicker:"Tủ Sách Nhân Tâm · 60 tâm pháp",hook:"Vì sao người khác luôn dắt mũi được bạn?",s:"60 tâm pháp điều khiển lòng người",cover:"covers/ngu-tam.jpg",c:"#240707",c2:"#4a1212",p:307,price:199000,badges:["307 trang"],extra:"10 tình huống thực chiến · bảng tra 60 tâm pháp · 21 ngày luyện tâm",d:"Sáu mươi quy luật tâm lý mà kẻ dẫn dắt đám đông, người bán hàng giỏi và tay thao túng nguy hiểm vẫn dùng mỗi ngày: quyền uy, khan hiếm, mỏ neo, ân tình, kích tướng, im lặng, đọc vị... Mỗi tâm pháp có câu chuyện, phần giải mã, cách vận dụng và phần Phá giải để không bao giờ trở thành con rối của kẻ khác.",law:"Hiểu luật chơi không phải để cầm cương người khác, mà để không ai đặt được dây cương lên cổ mình.",ch:["Mở khoá phòng tuyến tâm lý","Đánh trúng tử huyệt lòng người","Mưu kế đi đường vòng","Ân tình là sợi dây vô hình","Lời nói là dây cương","Cương nhu hợp nhất","Khiến người tự nguyện đi theo","Ván cờ quan hệ","Đọc vị lòng người","Thiên cơ trong chi tiết"]},
+ {id:"thoat-pham-ky",cat:"Phát triển bản thân",t:"Thoát Phàm Ký",kicker:"Thất Quyển Lột Xác · 7 phần",hook:"Năm nay vẫn y hệt năm ngoái, và bạn đã chán làm con mồi?",s:"Bảy phần, một con đường thoát khỏi sự tầm thường",cover:"covers/thoat-pham-ky.jpg",c:"#0f1f17",c2:"#23402f",p:190,price:289000,badges:["Nổi bật","7 phần"],extra:"56 Luật tổng hợp · bảng tự đánh giá bảy mảnh đất · thử thách có bảng theo dõi",d:"Một quyển, bảy phần đi từ trong ra ngoài: tỉnh mộng, rèn thân tâm, nhìn thấu lòng người, tình trường, kỹ năng, tiền bạc và vị thế. 56 chương, mỗi chương có câu chuyện, một Luật và một việc phải làm ngay.",law:"Không ai đến cứu bạn. Bạn là người duy nhất chịu trách nhiệm cho cuộc đời mình.",chLabel:"phần",ch:["Phần I · Phá Mộng Khai Tâm","Phần II · Kim Thân Thiết Tâm","Phần III · Minh Kính Nhân Tâm","Phần IV · Ái Tình Như Kỳ","Phần V · Thập Niên Ma Kiếm","Phần VI · Kim Tiền Chi Đạo","Phần VII · Đăng Phong Tạo Cực"],
   sample:{from:"Trích Lời mở đầu của Thoát Phàm Ký, Phần I.",title:"Bạn đang ngủ",paras:["Có một kiểu giấc ngủ không cần nhắm mắt.","Bạn vẫn dậy lúc bảy giờ, vẫn đi làm, vẫn lướt điện thoại, vẫn cười với đồng nghiệp. Nhưng năm nay giống năm ngoái. Năm ngoái giống năm kia. Những lời hứa đầu năm, \"năm nay mình sẽ khác\", chết lặng lẽ vào khoảng tháng Ba. Bạn không đau đớn gì cả. Bạn chỉ đang ngủ.","Cuốn sách này không viết ra để làm bạn dễ chịu. Có những trang bạn sẽ thấy khó chịu, thậm chí muốn gấp lại. Đó là dấu hiệu tốt. Người ta chỉ thấy chói mắt khi vừa thức dậy."]}}
 ];
 /* ===== HẾT DỮ LIỆU ===== */
@@ -287,12 +290,22 @@ const info=b=>`<div class="dlg"><button class="x" data-close aria-label="Đóng"
  ${b.law?`<div class="law">${esc(b.law)}</div>`:""}
  ${b.ch?`<b style="font-size:14px">${b.ch.length} ${b.chLabel||"chương"}</b><ol>${b.ch.map(c=>`<li>${esc(c)}</li>`).join("")}</ol>`:""}
  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px"><span class="price">${vnd(b.price)}</span><button class="btn" data-buy="${b.id}">Đặt mua</button></div></div></div>`;
-const buy=b=>`<div class="dlg-buy"><button class="x" data-close aria-label="Đóng">×</button>
+/* QR tự động: VietQR điền sẵn số tiền + nội dung "Tên sách (không dấu) + mã đơn" */
+const BANK={bin:"VCB",acc:"1035476729",name:"HA QUANG THIEN"};
+const plain=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[đĐ]/g,m=>m==="đ"?"d":"D").replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x%31]).join("");
+const buy=b=>{const memo=`${b.memo||plain(b.t)} ${code()}`;
+ const qr=`https://img.vietqr.io/image/${BANK.bin}-${BANK.acc}-compact2.svg?amount=${b.price}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(BANK.name)}`;
+ return `<div class="dlg-buy"><button class="x" data-close aria-label="Đóng">×</button>
  <div class="kick">Đặt mua</div><h3 style="font-size:26px;margin-top:6px">${esc(b.t)}</h3>
- <img src="qr_vietcombank.png" alt="Mã VietQR Vietcombank 1035476729">
- <dl class="sum"><dt>Số tiền</dt><dd style="color:#f1d58c;font-size:18px">${vnd(b.price)}</dd><dt>Nội dung</dt><dd><span class="memo">${esc(b.memo)} + số Zalo</span></dd><dt>Tài khoản</dt><dd>1035476729 · Vietcombank</dd><dt>Chủ TK</dt><dd>HA QUANG THIEN</dd></dl>
- <p style="color:var(--mute);font-size:14px;margin:0 0 14px">Chuyển khoản xong, nhắn Zalo kèm ảnh giao dịch để nhận sách.</p>
- <a class="btn" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">💬 Gửi ảnh qua Zalo 0981 258 676</a></div>`;
+ <img src="${qr}" alt="Mã QR chuyển khoản ${vnd(b.price)} cho ${esc(b.t)}" onerror="this.onerror=null;this.src='qr_vietcombank.png';this.nextElementSibling.hidden=false">
+ <div class="qr-warn" hidden>Không tạo được QR tự động. Vui lòng nhập đúng số tiền và nội dung bên dưới.</div>
+ <p style="font-size:14px;margin:0 0 12px;color:#9fd3a9">Quét bằng app ngân hàng: số tiền và nội dung đã điền sẵn.</p>
+ <dl class="sum"><dt>Sách</dt><dd>${esc(b.t)}</dd><dt>Số tiền</dt><dd style="color:#f1d58c;font-size:18px">${vnd(b.price)}</dd><dt>Nội dung</dt><dd><span class="memo">${esc(memo)}</span> <button class="cp" data-copy="${esc(memo)}">Chép</button></dd><dt>Tài khoản</dt><dd>${BANK.acc} · Vietcombank</dd><dt>Chủ TK</dt><dd>${BANK.name}</dd></dl>
+ <p style="color:var(--mute);font-size:14px;margin:0 0 14px">Chuyển khoản xong, nhắn Zalo nội dung <b style="color:var(--ink)">${esc(memo)}</b> kèm ảnh giao dịch để nhận sách.</p>
+ <a class="btn" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">💬 Gửi ảnh qua Zalo 0981 258 676</a></div>`;};
+document.addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(!c)return;
+ navigator.clipboard?.writeText(c.dataset.copy).then(()=>{c.textContent="Đã chép";setTimeout(()=>c.textContent="Chép",1500);});});
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-buy],[data-info],[data-close]");
  if(!t){if(e.target===dlg)dlg.close();return;}
